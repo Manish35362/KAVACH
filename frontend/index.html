@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAVACH — Family Scam Bodyguard</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f6f8;
+      --text: #111111;
+      --muted: #374151;
+      --primary: #0f3d6e;
+      --primary-hover: #0a2b4e;
+      --primary-text: #ffffff;
+      --border: #111111;
+      --notice-bg: #fff8e1;
+      --notice-border: #8a5a00;
+      --error-bg: #fef2f2;
+      --error-border: #991b1b;
+      --error-text: #7f1d1d;
+      --risk-high: #b91c1c;
+      --risk-medium: #b45309;
+      --risk-low: #15803d;
+      --focus: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tagline {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .action-btn,
+    .primary-btn,
+    .secondary-btn {
+      width: 100%;
+      padding: 16px 20px;
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .action-btn {
+      min-height: 76px;
+      background-color: var(--primary);
+      color: var(--primary-text);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .primary-btn {
+      display: block;
+      text-align: center;
+      background-color: var(--primary);
+      color: var(--primary-text);
+      font-size: 1.25rem;
+      font-weight: 800;
+      min-height: 62px;
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 800;
+      min-height: 52px;
+    }
+
+    .action-btn:hover,
+    .primary-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .secondary-btn:hover {
+      background-color: #e5e7eb;
+    }
+
+    .action-btn:active,
+    .primary-btn:active,
+    .secondary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .action-btn:focus-visible,
+    .primary-btn:focus-visible,
+    .secondary-btn:focus-visible,
+    input[type="checkbox"]:focus-visible {
+      outline: 4px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .btn-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .btn-status {
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .status-banner {
+      display: none;
+      padding: 14px 16px;
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      background-color: var(--surface);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    .card {
+      padding: 16px;
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .privacy-text {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .muted-note {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .error-box {
+      padding: 14px 16px;
+      border: 3px solid var(--error-border);
+      border-radius: 12px;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .loading-box {
+      padding: 14px 16px;
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      background-color: var(--surface);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .meta-strip {
+      padding: 12px;
+      border-radius: 10px;
+      background-color: var(--surface);
+      border: 2px solid #cbd5e1;
+      font-size: 1rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .risk-meter-box {
+      padding: 16px;
+      border-radius: 12px;
+      border: 3px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .risk-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .risk-badge.high {
+      background-color: var(--risk-high);
+    }
+
+    .risk-badge.medium {
+      background-color: var(--risk-medium);
+    }
+
+    .risk-badge.low {
+      background-color: var(--risk-low);
+    }
+
+    .risk-percent {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background-color: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .meter-fill.high {
+      background-color: var(--risk-high);
+    }
+
+    .meter-fill.medium {
+      background-color: var(--risk-medium);
+    }
+
+    .meter-fill.low {
+      background-color: var(--risk-low);
+    }
+
+    .reason-list,
+    .perm-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reason-item {
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background-color: #fff5f5;
+    }
+
+    .reason-item.safe-msg {
+      background-color: #f0fdf4;
+      border-color: var(--risk-low);
+      font-weight: 700;
+    }
+
+    .reason-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .perm-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .perm-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background-color: var(--surface);
+    }
+
+    .perm-item.dangerous {
+      border-color: var(--risk-high);
+      background-color: #fff5f5;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding: 6px 0;
+    }
+
+    .tick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tick-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--surface);
+      cursor: pointer;
+    }
+
+    .tick-row input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .tick-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+    }
+
+    .honest-note {
+      margin-top: auto;
+      padding: 16px;
+      border: 2px solid var(--notice-border);
+      border-radius: 12px;
+      background-color: var(--notice-bg);
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .honest-note p {
+      margin: 0 0 8px;
+    }
+
+    .honest-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .honest-note strong {
+      font-weight: 800;
+    }
+
+    .risk-badge.none_found {
+      background-color: #334155;
+    }
+
+    .meter-fill.none_found {
+      background-color: #64748b;
+    }
+
+    .call-textarea {
+      width: 100%;
+      padding: 14px;
+      border: 3px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      line-height: 1.45;
+      color: var(--text);
+      background-color: var(--bg);
+      resize: vertical;
+    }
+
+    .call-textarea:focus-visible {
+      outline: 4px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .example-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .example-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      background-color: var(--surface);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .example-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-row .primary-btn {
+      flex: 2;
+    }
+
+    .btn-row .secondary-btn {
+      flex: 1;
+    }
+
+    .fact-item {
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid var(--primary);
+      background-color: #eff6ff;
+    }
+
+    .fact-id {
+      display: inline-block;
+      padding: 2px 8px;
+      margin-right: 6px;
+      border-radius: 6px;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .fact-source {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .fact-source a {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .server-pill {
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .server-pill.ready {
+      border-color: var(--risk-low);
+      background-color: #f0fdf4;
+    }
+
+    .server-pill.waking {
+      border-color: var(--notice-border);
+      background-color: var(--notice-bg);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <h1>KAVACH</h1>
+      <p class="tagline">Your AI bodyguard against phone and message scams.</p>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <section id="home-screen">
+      <div id="server-status-pill" class="server-pill waking" role="status" aria-live="polite">
+        Checking KAVACH server... (free servers take ~30s to wake up)
+      </div>
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+      <div class="actions" aria-label="Main tools">
+        <button type="button" class="action-btn" id="open-call-companion-btn">
+          <span class="btn-title">Call companion</span>
+          <span class="btn-status">Check suspicious English caller words</span>
+        </button>
+
+        <button type="button" class="action-btn" id="open-apk-scanner-btn">
+          <span class="btn-title">APK scanner</span>
+          <span class="btn-status">Check an Android APK before installing</span>
+        </button>
+
+        <button type="button" class="action-btn" data-feature="Message checker">
+          <span class="btn-title">Message checker</span>
+          <span class="btn-status">Coming in next step</span>
+        </button>
+
+        <button type="button" class="action-btn" data-feature="Training">
+          <span class="btn-title">Training</span>
+          <span class="btn-status">Coming in next step</span>
+        </button>
+
+        <button type="button" class="action-btn" data-feature="Family alert">
+          <span class="btn-title">Family alert</span>
+          <span class="btn-status">Coming in next step</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CALL COMPANION SCREEN -->
+    <section id="call-screen" class="hidden" aria-label="Call companion">
+      <button type="button" id="call-back-home-btn" class="secondary-btn">← Back to Home</button>
+
+      <div class="card">
+        <h2>Call Companion</h2>
+        <p class="privacy-text">
+          A browser cannot listen to a real phone call. Type or paste what the suspicious caller is saying.
+        </p>
+        <p class="muted-note">English only now. Tamil support is coming in week 4.</p>
+
+        <div>
+          <h3>Try an example</h3>
+          <div class="example-grid">
+            <button type="button" class="example-btn" data-example="digital_arrest">
+              Example 1: Digital arrest call
+            </button>
+            <button type="button" class="example-btn" data-example="bank_otp">
+              Example 2: Bank OTP call
+            </button>
+            <button type="button" class="example-btn" data-example="normal_delivery">
+              Example 3: Normal delivery call
+            </button>
+          </div>
+        </div>
+
+        <label for="call-transcript" class="tick-title">What is the caller saying?</label>
+        <textarea
+          id="call-transcript"
+          class="call-textarea"
+          rows="5"
+          placeholder="Example: They say they are CBI police, a parcel has illegal goods, and I am under digital arrest..."
+        ></textarea>
+
+        <div class="btn-row">
+          <button type="button" id="check-call-btn" class="primary-btn">Check caller words</button>
+          <button type="button" id="clear-call-btn" class="secondary-btn">Clear</button>
+        </div>
+      </div>
+
+      <div id="call-loading" class="loading-box hidden" role="status" aria-live="polite">
+        Checking caller words...
+      </div>
+
+      <div id="call-error" class="error-box hidden" role="alert"></div>
+
+      <div id="call-result" class="card hidden" aria-live="polite">
+        <h3>Call Check Result</h3>
+
+        <div class="risk-meter-box">
+          <div class="risk-header">
+            <span id="call-risk-badge" class="risk-badge none_found">NO KNOWN RED FLAG FOUND</span>
+            <span id="call-risk-score" class="risk-percent">0 / 100</span>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div id="call-meter-fill" class="meter-fill none_found"></div>
+          </div>
+          <p class="muted-note">Rule-based red-flag score (not a trained AI model).</p>
+        </div>
+
+        <div>
+          <h3>Red flags found</h3>
+          <ul id="call-flags-list" class="reason-list"></ul>
+        </div>
+
+        <div>
+          <h3>Official next step</h3>
+          <ul id="call-facts-list" class="reason-list"></ul>
+        </div>
+
+        <div class="honest-note">
+          <p><strong>Honest limits:</strong> <span id="call-limits-note"></span></p>
+          <p id="call-language-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APK SCANNER SCREEN -->
+    <section id="apk-screen" class="hidden" aria-label="APK scanner">
+      <button type="button" id="back-home-btn" class="secondary-btn">← Back to Home</button>
+
+      <div class="card">
+        <h2>APK Scanner</h2>
+        <p class="privacy-text">
+          We only read the app's permission list. Your APK is never run, never installed, and never stored.
+        </p>
+
+        <label for="apk-file-input" class="primary-btn" id="apk-upload-label">
+          Upload APK file
+        </label>
+        <input
+          id="apk-file-input"
+          type="file"
+          accept=".apk,application/vnd.android.package-archive"
+          class="visually-hidden"
+        />
+        <p class="muted-note" id="selected-file-label">Maximum file size: 100 MB.</p>
+      </div>
+
+      <div id="apk-loading" class="loading-box hidden" role="status" aria-live="polite">
+        Reading APK permissions safely...
+      </div>
+
+      <div id="apk-error" class="error-box hidden" role="alert"></div>
+
+      <!-- RESULT CARD (shared by APK upload and Manual backup) -->
+      <div id="scan-result" class="card hidden" aria-live="polite">
+        <h3>Scan Result</h3>
+        <div id="result-meta" class="meta-strip"></div>
+
+        <div class="risk-meter-box">
+          <div class="risk-header">
+            <span id="risk-badge" class="risk-badge low">LOW RISK</span>
+            <span id="risk-percent" class="risk-percent">0%</span>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div id="meter-fill" class="meter-fill low"></div>
+          </div>
+          <p class="muted-note">Trained model score from Android permissions.</p>
+          <p id="coverage-note" class="muted-note hidden"></p>
+        </div>
+
+        <div>
+          <h3>Reasons in simple words</h3>
+          <ul id="dangerous-list" class="reason-list"></ul>
+        </div>
+
+        <div id="unknown-section" class="hidden">
+          <h3>Unknown permissions (not guessed)</h3>
+          <ul id="unknown-list" class="perm-list"></ul>
+        </div>
+
+        <details id="full-perms-details" class="hidden" open>
+          <summary id="full-perms-summary">Full permission list inside this APK</summary>
+          <ul id="full-perms-list" class="perm-list"></ul>
+        </details>
+
+        <div class="honest-note">
+          <p><strong>Honest model limits:</strong> <span id="result-limits-note"></span></p>
+          <p>For real cybercrime help, call <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong>.</p>
+        </div>
+      </div>
+
+      <!-- BACKUP MANUAL TICK LIST -->
+      <div class="card">
+        <h3>Backup: Tick permissions manually</h3>
+        <p class="privacy-text">
+          Cannot upload the APK file? Tick the permissions shown on your phone.
+          Uses the same trained model on ticked permissions.
+        </p>
+
+        <div id="manual-tick-list" class="tick-list"></div>
+
+        <button type="button" id="check-manual-btn" class="primary-btn">
+          Check ticked permissions
+        </button>
+      </div>
+    </section>
+
+    <footer class="honest-note">
+      <p>
+        <strong>Honest note:</strong> KAVACH is a student project, not an official helpline.
+        For real cybercrime help, call <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong>.
+      </p>
+      <p>
+        <strong>Limits:</strong> A browser cannot listen to a live phone call—Call companion works only
+        from what you type or speak into this page. A web page cannot send WhatsApp by itself—Family
+        alert only opens WhatsApp with a ready message.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // Live Render backend URL (replace YOUR-RENDER-SERVICE after creating your Render service; use "http://localhost:8000" for local testing)
+    const API_BASE = "https://YOUR-RENDER-SERVICE.onrender.com";
+    const MAX_APK_BYTES = 100 * 1024 * 1024;
+    const WAKEUP_NOTICE_MS = 4000;
+    const REQUEST_TIMEOUT_MS = 60000;
+    const APK_TIMEOUT_MS = 90000;
+
+    const MANUAL_PERMISSIONS = [
+      { perm: "android.permission.SEND_SMS", label: "Send SMS messages" },
+      { perm: "android.permission.READ_SMS", label: "Read your SMS / OTPs" },
+      { perm: "android.permission.RECEIVE_SMS", label: "Catch new SMS / OTPs silently" },
+      { perm: "android.permission.READ_PHONE_STATE", label: "Read phone number & call status" },
+      { perm: "android.permission.RECEIVE_BOOT_COMPLETED", label: "Start automatically when phone turns on" },
+      { perm: "android.permission.REQUEST_INSTALL_PACKAGES", label: "Install other APK apps" },
+      { perm: "android.permission.SYSTEM_ALERT_WINDOW", label: "Show pop-ups over other apps" },
+      { perm: "android.permission.READ_CONTACTS", label: "Read saved contacts" },
+      { perm: "android.permission.RECORD_AUDIO", label: "Use microphone / record audio" },
+      { perm: "android.permission.CAMERA", label: "Use camera" },
+      { perm: "android.permission.ACCESS_FINE_LOCATION", label: "Track exact GPS location" },
+      { perm: "android.permission.INTERNET", label: "Connect to the internet" },
+      { perm: "android.permission.ACCESS_NETWORK_STATE", label: "Check Wi-Fi or mobile data status" }
+    ];
+
+    const homeScreen = document.getElementById("home-screen");
+    const callScreen = document.getElementById("call-screen");
+    const apkScreen = document.getElementById("apk-screen");
+    const serverStatusPill = document.getElementById("server-status-pill");
+    const statusBanner = document.getElementById("status-banner");
+    const openCallBtn = document.getElementById("open-call-companion-btn");
+    const callBackHomeBtn = document.getElementById("call-back-home-btn");
+    const callTranscript = document.getElementById("call-transcript");
+    const checkCallBtn = document.getElementById("check-call-btn");
+    const clearCallBtn = document.getElementById("clear-call-btn");
+    const callLoading = document.getElementById("call-loading");
+    const callError = document.getElementById("call-error");
+    const callResult = document.getElementById("call-result");
+    const callRiskBadge = document.getElementById("call-risk-badge");
+    const callRiskScore = document.getElementById("call-risk-score");
+    const callMeterFill = document.getElementById("call-meter-fill");
+    const callFlagsList = document.getElementById("call-flags-list");
+    const callFactsList = document.getElementById("call-facts-list");
+    const callLimitsNote = document.getElementById("call-limits-note");
+    const callLanguageNote = document.getElementById("call-language-note");
+    const openApkBtn = document.getElementById("open-apk-scanner-btn");
+    const backHomeBtn = document.getElementById("back-home-btn");
+    const apkInput = document.getElementById("apk-file-input");
+    const selectedFileLabel = document.getElementById("selected-file-label");
+    const apkLoading = document.getElementById("apk-loading");
+    const apkError = document.getElementById("apk-error");
+    const scanResult = document.getElementById("scan-result");
+    const resultMeta = document.getElementById("result-meta");
+    const riskBadge = document.getElementById("risk-badge");
+    const riskPercent = document.getElementById("risk-percent");
+    const meterFill = document.getElementById("meter-fill");
+    const coverageNote = document.getElementById("coverage-note");
+    const dangerousList = document.getElementById("dangerous-list");
+    const unknownSection = document.getElementById("unknown-section");
+    const unknownList = document.getElementById("unknown-list");
+    const fullPermsDetails = document.getElementById("full-perms-details");
+    const fullPermsSummary = document.getElementById("full-perms-summary");
+    const fullPermsList = document.getElementById("full-perms-list");
+    const resultLimitsNote = document.getElementById("result-limits-note");
+    const manualTickList = document.getElementById("manual-tick-list");
+    const checkManualBtn = document.getElementById("check-manual-btn");
+
+    // Populate backup manual tick list
+    MANUAL_PERMISSIONS.forEach((item, idx) => {
+      const label = document.createElement("label");
+      label.className = "tick-row";
+      label.setAttribute("for", `manual-perm-${idx}`);
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.id = `manual-perm-${idx}`;
+      checkbox.value = item.perm;
+
+      const textWrap = document.createElement("span");
+      const title = document.createElement("span");
+      title.className = "tick-title";
+      title.textContent = item.label;
+
+      const code = document.createElement("span");
+      code.className = "perm-code";
+      code.textContent = item.perm;
+
+      textWrap.appendChild(title);
+      textWrap.appendChild(code);
+      label.appendChild(checkbox);
+      label.appendChild(textWrap);
+      manualTickList.appendChild(label);
+    });
+
+    // Coming-soon buttons on home screen
+    document.querySelectorAll("[data-feature]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const featureName = button.getAttribute("data-feature");
+        statusBanner.textContent = `${featureName}: Coming in next step.`;
+        statusBanner.classList.add("visible");
+      });
+    });
+
+    const CALL_EXAMPLES = {
+      digital_arrest:
+        "This is Inspector Sharma from CBI Cyber Crime. A parcel in your name with illegal goods was seized. You are under digital arrest. Do not disconnect and do not tell your family. We will arrest you today unless you transfer money Rs 50,000 for verification.",
+      bank_otp:
+        "Hello, calling from your bank. Your KYC needs updating immediately. Share your OTP and ATM PIN right now, or share your screen and install this APK from the link I sent.",
+      normal_delivery:
+        "Hello, I am from the courier delivery team. I am outside your building gate with your order. Please come down or tell the security guard."
+    };
+
+    openCallBtn.addEventListener("click", () => {
+      homeScreen.classList.add("hidden");
+      apkScreen.classList.add("hidden");
+      callScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    callBackHomeBtn.addEventListener("click", () => {
+      callScreen.classList.add("hidden");
+      homeScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function showCallError(message) {
+      callError.textContent = message;
+      callError.classList.remove("hidden");
+      callResult.classList.add("hidden");
+    }
+
+    function renderCallResult(data) {
+      callError.classList.add("hidden");
+      callError.textContent = "";
+
+      const score = Number(data.risk_score) || 0;
+      const level = (data.risk_level || "none_found").toLowerCase();
+      callRiskBadge.className = `risk-badge ${level}`;
+      callRiskBadge.textContent = data.risk_label || "No known red flag found in these words";
+      callRiskScore.textContent = `${score} / 100`;
+
+      callMeterFill.className = `meter-fill ${level}`;
+      callMeterFill.style.width = `${score === 0 ? 0 : Math.max(6, Math.min(100, score))}%`;
+
+      callFlagsList.innerHTML = "";
+      if (Array.isArray(data.red_flags) && data.red_flags.length > 0) {
+        data.red_flags.forEach((flag) => {
+          const li = document.createElement("li");
+          li.className = "reason-item";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "reason-text";
+          titleEl.textContent = `${flag.label} (+${flag.points}): ${flag.reason}`;
+
+          const phraseEl = document.createElement("div");
+          phraseEl.className = "perm-code";
+          phraseEl.textContent = `Matched words: "${flag.matched_phrase}"`;
+
+          li.appendChild(titleEl);
+          li.appendChild(phraseEl);
+          callFlagsList.appendChild(li);
+        });
+      } else {
+        const li = document.createElement("li");
+        li.className = "reason-item";
+        li.style.backgroundColor = "#f8fafc";
+        li.textContent =
+          "No known red flag found in these words. Never assume a call is safe—stay careful and check official sites yourself.";
+        callFlagsList.appendChild(li);
+      }
+
+      callFactsList.innerHTML = "";
+      (data.official_steps || []).forEach((fact) => {
+        const li = document.createElement("li");
+        li.className = "fact-item";
+
+        const textEl = document.createElement("div");
+        textEl.className = "reason-text";
+        const badge = document.createElement("span");
+        badge.className = "fact-id";
+        badge.textContent = fact.id;
+        textEl.appendChild(badge);
+        textEl.appendChild(document.createTextNode(fact.text));
+
+        const srcEl = document.createElement("div");
+        srcEl.className = "fact-source";
+        srcEl.textContent = "Source: ";
+        const link = document.createElement("a");
+        link.href = fact.source;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = fact.source;
+        srcEl.appendChild(link);
+
+        li.appendChild(textEl);
+        li.appendChild(srcEl);
+        callFactsList.appendChild(li);
+      });
+
+      callLimitsNote.textContent = data.limits_note || "";
+      callLanguageNote.textContent = data.language_note || "";
+      callResult.classList.remove("hidden");
+      callResult.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function getWakeupFriendlyError(fallbackMsg) {
+      if (API_BASE.includes("YOUR-RENDER-SERVICE")) {
+        return 'Backend URL is still set to the placeholder Render URL. Replace YOUR-RENDER-SERVICE in API_BASE inside frontend/index.html with your live Render URL (or use "http://localhost:8000" locally).';
+      }
+      return (
+        fallbackMsg ||
+        "The KAVACH server is still waking up (free Render services sleep when idle). Please wait 30 to 60 seconds and try again. Need urgent help? Call 1930 or visit cybercrime.gov.in."
+      );
+    }
+
+    async function fetchWithWakeup(url, options, loadingEl, initialMsg, timeoutMs = REQUEST_TIMEOUT_MS) {
+      if (API_BASE.includes("YOUR-RENDER-SERVICE")) {
+        throw new Error(getWakeupFriendlyError());
+      }
+
+      loadingEl.textContent = initialMsg;
+      loadingEl.classList.remove("hidden");
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      const wakeupTimer = setTimeout(() => {
+        loadingEl.textContent =
+          "Waking up the free KAVACH server... This can take 30 to 60 seconds on the first try. Please wait.";
+      }, WAKEUP_NOTICE_MS);
+
+      try {
+        const res = await fetch(url, { ...options, signal: controller.signal });
+        let payload = null;
+        try {
+          payload = await res.json();
+        } catch (parseErr) {
+          payload = null;
+        }
+
+        if (res.status === 502 || res.status === 503 || res.status === 504) {
+          throw new Error(getWakeupFriendlyError());
+        }
+        if (!res.ok) {
+          const detail = payload && payload.detail ? payload.detail : "Request failed. Please try again.";
+          throw new Error(detail);
+        }
+        if (!payload) {
+          throw new Error(getWakeupFriendlyError());
+        }
+        return payload;
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          throw new Error(getWakeupFriendlyError());
+        }
+        if (err instanceof TypeError) {
+          throw new Error(getWakeupFriendlyError());
+        }
+        throw err;
+      } finally {
+        clearTimeout(timeoutId);
+        clearTimeout(wakeupTimer);
+        loadingEl.classList.add("hidden");
+      }
+    }
+
+    async function pingServerHealth() {
+      if (API_BASE.includes("YOUR-RENDER-SERVICE")) {
+        serverStatusPill.className = "server-pill waking";
+        serverStatusPill.textContent =
+          "Backend URL not set yet—update API_BASE with your live Render URL before deploying.";
+        return;
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 45000);
+      try {
+        const res = await fetch(`${API_BASE}/health`, { signal: controller.signal });
+        if (res.ok) {
+          serverStatusPill.className = "server-pill ready";
+          serverStatusPill.textContent = "KAVACH server is awake and ready.";
+          return;
+        }
+      } catch (err) {
+        // Handled cleanly below without blocking the home screen
+      } finally {
+        clearTimeout(timer);
+      }
+      serverStatusPill.className = "server-pill waking";
+      serverStatusPill.textContent =
+        "KAVACH server may be sleeping—first check can take 30 to 60 seconds to wake up.";
+    }
+
+    pingServerHealth();
+
+    async function runCallCheck() {
+      const text = callTranscript.value.trim();
+      if (!text) {
+        showCallError("Please type or paste what the caller is saying.");
+        return;
+      }
+
+      callError.classList.add("hidden");
+      callResult.classList.add("hidden");
+
+      try {
+        const payload = await fetchWithWakeup(
+          `${API_BASE}/check-call`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ transcript: text })
+          },
+          callLoading,
+          "Checking caller words...",
+          REQUEST_TIMEOUT_MS
+        );
+        renderCallResult(payload);
+      } catch (err) {
+        showCallError(err.message || getWakeupFriendlyError());
+      }
+    }
+
+    document.querySelectorAll("[data-example]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-example");
+        if (CALL_EXAMPLES[key]) {
+          callTranscript.value = CALL_EXAMPLES[key];
+          runCallCheck();
+        }
+      });
+    });
+
+    checkCallBtn.addEventListener("click", runCallCheck);
+
+    clearCallBtn.addEventListener("click", () => {
+      callTranscript.value = "";
+      callError.classList.add("hidden");
+      callResult.classList.add("hidden");
+    });
+
+    openApkBtn.addEventListener("click", () => {
+      homeScreen.classList.add("hidden");
+      callScreen.classList.add("hidden");
+      apkScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    backHomeBtn.addEventListener("click", () => {
+      apkScreen.classList.add("hidden");
+      homeScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function showError(message) {
+      apkError.textContent = message;
+      apkError.classList.remove("hidden");
+      scanResult.classList.add("hidden");
+    }
+
+    function clearMessages() {
+      apkError.classList.add("hidden");
+      apkError.textContent = "";
+    }
+
+    function renderResult(data, modeLabel) {
+      clearMessages();
+
+      resultMeta.textContent = modeLabel;
+
+      const pct = Number(data.model_risk_percent) || 0;
+      const level = (data.risk_level || "low").toLowerCase();
+      riskBadge.className = `risk-badge ${level}`;
+      riskBadge.textContent = `${level.toUpperCase()} RISK`;
+      riskPercent.textContent = `${pct}%`;
+
+      meterFill.className = `meter-fill ${level}`;
+      meterFill.style.width = `${Math.max(4, Math.min(100, pct))}%`;
+
+      if (data.matched_coverage) {
+        coverageNote.textContent = data.matched_coverage;
+        coverageNote.classList.remove("hidden");
+      } else if (Array.isArray(data.permissions)) {
+        const matched = data.permissions.filter((item) => item.known_to_model).length;
+        coverageNote.textContent = `${matched} of ${data.permissions.length} permissions matched the model`;
+        coverageNote.classList.remove("hidden");
+      } else {
+        coverageNote.textContent = "";
+        coverageNote.classList.add("hidden");
+      }
+
+      // Dangerous permissions in simple words
+      dangerousList.innerHTML = "";
+      if (Array.isArray(data.dangerous_permissions) && data.dangerous_permissions.length > 0) {
+        data.dangerous_permissions.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "reason-item";
+
+          const reasonEl = document.createElement("div");
+          reasonEl.className = "reason-text";
+          reasonEl.textContent = item.reason;
+
+          const codeEl = document.createElement("div");
+          codeEl.className = "perm-code";
+          codeEl.textContent = item.permission;
+
+          li.appendChild(reasonEl);
+          li.appendChild(codeEl);
+          dangerousList.appendChild(li);
+        });
+      } else {
+        const li = document.createElement("li");
+        li.className = "reason-item safe-msg";
+        li.textContent = "No common scam-related dangerous permissions were found in this list.";
+        dangerousList.appendChild(li);
+      }
+
+      // Unknown permissions
+      unknownList.innerHTML = "";
+      if (Array.isArray(data.unknown_permissions) && data.unknown_permissions.length > 0) {
+        unknownSection.classList.remove("hidden");
+        data.unknown_permissions.forEach((perm) => {
+          const li = document.createElement("li");
+          li.className = "perm-item";
+          const codeEl = document.createElement("div");
+          codeEl.className = "perm-code";
+          codeEl.textContent = perm;
+          li.appendChild(codeEl);
+          unknownList.appendChild(li);
+        });
+      } else {
+        unknownSection.classList.add("hidden");
+      }
+
+      // Full permission list (from APK scan)
+      fullPermsList.innerHTML = "";
+      if (Array.isArray(data.permissions) && data.permissions.length > 0) {
+        fullPermsDetails.classList.remove("hidden");
+        fullPermsSummary.textContent = `Full permission list inside this APK (${data.permissions.length})`;
+        data.permissions.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = item.is_dangerous ? "perm-item dangerous" : "perm-item";
+
+          const plainEl = document.createElement("div");
+          plainEl.className = "reason-text";
+          plainEl.textContent = item.plain_words;
+
+          const codeEl = document.createElement("div");
+          codeEl.className = "perm-code";
+          codeEl.textContent = item.known_to_model
+            ? item.permission
+            : `${item.permission} (unknown to model)`;
+
+          li.appendChild(plainEl);
+          li.appendChild(codeEl);
+          fullPermsList.appendChild(li);
+        });
+      } else if (Array.isArray(data.permissions)) {
+        fullPermsDetails.classList.remove("hidden");
+        fullPermsSummary.textContent = "Full permission list inside this APK (0)";
+        const li = document.createElement("li");
+        li.className = "perm-item";
+        li.textContent = "This APK requested zero permissions in AndroidManifest.xml.";
+        fullPermsList.appendChild(li);
+      } else {
+        fullPermsDetails.classList.add("hidden");
+      }
+
+      resultLimitsNote.textContent = data.limits_note || "";
+      scanResult.classList.remove("hidden");
+      scanResult.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    apkInput.addEventListener("change", async () => {
+      const file = apkInput.files && apkInput.files[0];
+      if (!file) {
+        return;
+      }
+
+      selectedFileLabel.textContent = `Selected: ${file.name}`;
+      clearMessages();
+
+      if (file.size > MAX_APK_BYTES) {
+        showError("This file is larger than 100 MB. Please choose an APK under 100 MB.");
+        apkInput.value = "";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      scanResult.classList.add("hidden");
+
+      try {
+        const payload = await fetchWithWakeup(
+          `${API_BASE}/scan-apk`,
+          {
+            method: "POST",
+            body: formData
+          },
+          apkLoading,
+          "Reading APK permissions safely...",
+          APK_TIMEOUT_MS
+        );
+        const meta = `File: ${payload.file_name} | Size: ${payload.file_size_label} | Permissions: ${payload.permission_count}`;
+        renderResult(payload, meta);
+      } catch (err) {
+        showError(err.message || getWakeupFriendlyError());
+      } finally {
+        apkInput.value = "";
+      }
+    });
+
+    checkManualBtn.addEventListener("click", async () => {
+      const ticked = Array.from(
+        manualTickList.querySelectorAll('input[type="checkbox"]:checked')
+      ).map((el) => el.value);
+
+      if (ticked.length === 0) {
+        showError("Please tick at least one permission below before checking.");
+        return;
+      }
+
+      clearMessages();
+      scanResult.classList.add("hidden");
+
+      try {
+        const payload = await fetchWithWakeup(
+          `${API_BASE}/check-permissions`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(ticked)
+          },
+          apkLoading,
+          "Checking ticked permissions...",
+          REQUEST_TIMEOUT_MS
+        );
+        const meta = `Manual check (${ticked.length} ticked permissions) — uses the same trained model.`;
+        renderResult(payload, meta);
+      } catch (err) {
+        showError(err.message || getWakeupFriendlyError());
+      }
+    });
+  </script>
+</body>
+</html>
