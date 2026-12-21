@@ -34,7 +34,7 @@
       padding: 0;
       background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", Arial, sans-serif;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
@@ -51,7 +51,7 @@
 
     header {
       text-align: center;
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       border-bottom: 3px solid var(--border);
     }
 
@@ -78,10 +78,39 @@
     }
 
     .tagline {
-      margin: 0;
+      margin: 0 0 12px;
       font-size: 1.15rem;
       font-weight: 600;
       color: var(--text);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 3px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    .lang-btn {
+      padding: 8px 18px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .lang-btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: -3px;
     }
 
     .hidden {
@@ -134,9 +163,9 @@
       text-align: center;
       background-color: var(--primary);
       color: var(--primary-text);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      min-height: 62px;
+      min-height: 60px;
     }
 
     .secondary-btn {
@@ -145,9 +174,34 @@
       justify-content: center;
       background-color: var(--surface);
       color: var(--text);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       min-height: 52px;
+    }
+
+    .mic-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 16px;
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      background-color: #eff6ff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mic-btn.listening {
+      background-color: #fef2f2;
+      border-color: var(--risk-high);
+      color: var(--risk-high);
+    }
+
+    .mic-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .action-btn:hover,
@@ -168,6 +222,7 @@
     .action-btn:focus-visible,
     .primary-btn:focus-visible,
     .secondary-btn:focus-visible,
+    .mic-btn:focus-visible,
     input[type="checkbox"]:focus-visible {
       outline: 4px solid var(--focus);
       outline-offset: 2px;
@@ -188,6 +243,7 @@
     .status-banner {
       display: none;
       padding: 14px 16px;
+      margin-bottom: 14px;
       border: 3px solid var(--primary);
       border-radius: 12px;
       background-color: var(--surface);
@@ -277,9 +333,9 @@
       padding: 6px 14px;
       border-radius: 999px;
       color: #ffffff;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
     }
 
@@ -295,8 +351,12 @@
       background-color: var(--risk-low);
     }
 
+    .risk-badge.none_found {
+      background-color: #334155;
+    }
+
     .risk-percent {
-      font-size: 2.1rem;
+      font-size: 2rem;
       font-weight: 900;
       color: var(--text);
       line-height: 1.1;
@@ -327,6 +387,10 @@
 
     .meter-fill.low {
       background-color: var(--risk-low);
+    }
+
+    .meter-fill.none_found {
+      background-color: #64748b;
     }
 
     .reason-list,
@@ -419,43 +483,13 @@
       display: block;
     }
 
-    .honest-note {
-      margin-top: auto;
-      padding: 16px;
-      border: 2px solid var(--notice-border);
-      border-radius: 12px;
-      background-color: var(--notice-bg);
-      font-size: 1rem;
-      color: var(--text);
-    }
-
-    .honest-note p {
-      margin: 0 0 8px;
-    }
-
-    .honest-note p:last-child {
-      margin-bottom: 0;
-    }
-
-    .honest-note strong {
-      font-weight: 800;
-    }
-
-    .risk-badge.none_found {
-      background-color: #334155;
-    }
-
-    .meter-fill.none_found {
-      background-color: #64748b;
-    }
-
     .call-textarea {
       width: 100%;
       padding: 14px;
       border: 3px solid var(--border);
       border-radius: 12px;
       font-family: inherit;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       line-height: 1.45;
       color: var(--text);
       background-color: var(--bg);
@@ -482,7 +516,7 @@
       background-color: var(--surface);
       color: var(--primary);
       font-family: inherit;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       text-align: left;
       cursor: pointer;
@@ -556,13 +590,39 @@
       border-color: var(--notice-border);
       background-color: var(--notice-bg);
     }
+
+    .honest-note {
+      margin-top: auto;
+      padding: 16px;
+      border: 2px solid var(--notice-border);
+      border-radius: 12px;
+      background-color: var(--notice-bg);
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .honest-note p {
+      margin: 0 0 8px;
+    }
+
+    .honest-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .honest-note strong {
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
   <main class="app-shell">
     <header>
       <h1>KAVACH</h1>
-      <p class="tagline">Your AI bodyguard against phone and message scams.</p>
+      <p class="tagline" data-i18n="tagline">Your AI bodyguard against phone and message scams.</p>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" id="lang-en-btn" class="lang-btn active">English</button>
+        <button type="button" id="lang-ta-btn" class="lang-btn">தமிழ்</button>
+      </div>
     </header>
 
     <!-- HOME SCREEN -->
@@ -574,59 +634,63 @@
 
       <div class="actions" aria-label="Main tools">
         <button type="button" class="action-btn" id="open-call-companion-btn">
-          <span class="btn-title">Call companion</span>
-          <span class="btn-status">Check suspicious English caller words</span>
+          <span class="btn-title" data-i18n="nav_call_title">Call companion</span>
+          <span class="btn-status" data-i18n="nav_call_sub">Check suspicious call words (type or speak)</span>
         </button>
 
         <button type="button" class="action-btn" id="open-apk-scanner-btn">
-          <span class="btn-title">APK scanner</span>
-          <span class="btn-status">Check an Android APK before installing</span>
+          <span class="btn-title" data-i18n="nav_apk_title">APK scanner</span>
+          <span class="btn-status" data-i18n="nav_apk_sub">Check an Android APK before installing</span>
         </button>
 
-        <button type="button" class="action-btn" data-feature="Message checker">
-          <span class="btn-title">Message checker</span>
-          <span class="btn-status">Coming in next step</span>
+        <button type="button" class="action-btn" id="open-message-checker-btn">
+          <span class="btn-title" data-i18n="nav_msg_title">Message checker</span>
+          <span class="btn-status" data-i18n="nav_msg_sub">Check suspicious SMS or WhatsApp text</span>
         </button>
 
-        <button type="button" class="action-btn" data-feature="Training">
-          <span class="btn-title">Training</span>
-          <span class="btn-status">Coming in next step</span>
+        <button type="button" class="action-btn" data-feature="training">
+          <span class="btn-title" data-i18n="nav_train_title">Training</span>
+          <span class="btn-status" data-i18n="coming_next">Coming in next step</span>
         </button>
 
-        <button type="button" class="action-btn" data-feature="Family alert">
-          <span class="btn-title">Family alert</span>
-          <span class="btn-status">Coming in next step</span>
+        <button type="button" class="action-btn" id="open-family-alert-btn">
+          <span class="btn-title" data-i18n="nav_family_title">Family alert</span>
+          <span class="btn-status" data-i18n="nav_family_sub">Prepare a WhatsApp alert for family</span>
         </button>
       </div>
     </section>
 
     <!-- CALL COMPANION SCREEN -->
     <section id="call-screen" class="hidden" aria-label="Call companion">
-      <button type="button" id="call-back-home-btn" class="secondary-btn">← Back to Home</button>
+      <button type="button" id="call-back-home-btn" class="secondary-btn" data-i18n="back_home">← Back to Home</button>
 
       <div class="card">
-        <h2>Call Companion</h2>
-        <p class="privacy-text">
-          A browser cannot listen to a real phone call. Type or paste what the suspicious caller is saying.
+        <h2 data-i18n="call_title">Call Companion</h2>
+        <p class="privacy-text" data-i18n="call_privacy">
+          A browser cannot listen to a real phone call. This only reads what you type or speak into this page.
         </p>
-        <p class="muted-note">English only now. Tamil support is coming in week 4.</p>
 
         <div>
-          <h3>Try an example</h3>
+          <h3 data-i18n="try_example">Try an example</h3>
           <div class="example-grid">
-            <button type="button" class="example-btn" data-example="digital_arrest">
+            <button type="button" class="example-btn" data-call-example="digital_arrest" data-i18n="call_ex_1">
               Example 1: Digital arrest call
             </button>
-            <button type="button" class="example-btn" data-example="bank_otp">
+            <button type="button" class="example-btn" data-call-example="bank_otp" data-i18n="call_ex_2">
               Example 2: Bank OTP call
             </button>
-            <button type="button" class="example-btn" data-example="normal_delivery">
+            <button type="button" class="example-btn" data-call-example="normal_delivery" data-i18n="call_ex_3">
               Example 3: Normal delivery call
             </button>
           </div>
         </div>
 
-        <label for="call-transcript" class="tick-title">What is the caller saying?</label>
+        <button type="button" id="call-mic-btn" class="mic-btn" data-i18n="mic_start">
+          Speak into mic (en-IN)
+        </button>
+        <p id="call-mic-status" class="muted-note hidden" role="status" aria-live="polite"></p>
+
+        <label for="call-transcript" class="tick-title" data-i18n="call_input_label">What is the caller saying?</label>
         <textarea
           id="call-transcript"
           class="call-textarea"
@@ -635,8 +699,8 @@
         ></textarea>
 
         <div class="btn-row">
-          <button type="button" id="check-call-btn" class="primary-btn">Check caller words</button>
-          <button type="button" id="clear-call-btn" class="secondary-btn">Clear</button>
+          <button type="button" id="check-call-btn" class="primary-btn" data-i18n="check_call_btn">Check caller words</button>
+          <button type="button" id="clear-call-btn" class="secondary-btn" data-i18n="clear_btn">Clear</button>
         </div>
       </div>
 
@@ -647,7 +711,7 @@
       <div id="call-error" class="error-box hidden" role="alert"></div>
 
       <div id="call-result" class="card hidden" aria-live="polite">
-        <h3>Call Check Result</h3>
+        <h3 data-i18n="call_result_title">Call Check Result</h3>
 
         <div class="risk-meter-box">
           <div class="risk-header">
@@ -657,37 +721,112 @@
           <div class="meter-track" aria-hidden="true">
             <div id="call-meter-fill" class="meter-fill none_found"></div>
           </div>
-          <p class="muted-note">Rule-based red-flag score (not a trained AI model).</p>
+          <p class="muted-note" data-i18n="rule_score_note">Rule-based red-flag score (not a trained AI model).</p>
         </div>
 
         <div>
-          <h3>Red flags found</h3>
+          <h3 data-i18n="red_flags_heading">Red flags found</h3>
           <ul id="call-flags-list" class="reason-list"></ul>
         </div>
 
         <div>
-          <h3>Official next step</h3>
+          <h3 data-i18n="official_step_heading">Official next step</h3>
           <ul id="call-facts-list" class="reason-list"></ul>
         </div>
 
         <div class="honest-note">
-          <p><strong>Honest limits:</strong> <span id="call-limits-note"></span></p>
+          <p><strong data-i18n="honest_limits_label">Honest limits:</strong> <span id="call-limits-note"></span></p>
           <p id="call-language-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGE CHECKER SCREEN -->
+    <section id="message-screen" class="hidden" aria-label="Message checker">
+      <button type="button" id="msg-back-home-btn" class="secondary-btn" data-i18n="back_home">← Back to Home</button>
+
+      <div class="card">
+        <h2 data-i18n="msg_title">Message Checker</h2>
+        <p class="privacy-text" data-i18n="msg_privacy">
+          Paste any suspicious SMS or WhatsApp message below. We check it for known scam tricks using rules.
+        </p>
+
+        <div>
+          <h3 data-i18n="try_example">Try an example</h3>
+          <div class="example-grid">
+            <button type="button" class="example-btn" data-msg-example="bank_kyc" data-i18n="msg_ex_1">
+              Example 1: Fake bank KYC link message
+            </button>
+            <button type="button" class="example-btn" data-msg-example="prize_winner" data-i18n="msg_ex_2">
+              Example 2: Prize winner message
+            </button>
+            <button type="button" class="example-btn" data-msg-example="normal_delivery" data-i18n="msg_ex_3">
+              Example 3: Normal delivery message
+            </button>
+          </div>
+        </div>
+
+        <label for="msg-input" class="tick-title" data-i18n="msg_input_label">Paste the SMS or WhatsApp message</label>
+        <textarea
+          id="msg-input"
+          class="call-textarea"
+          rows="5"
+          placeholder="Example: Your bank KYC expired today, click this link and enter OTP..."
+        ></textarea>
+
+        <div class="btn-row">
+          <button type="button" id="check-msg-btn" class="primary-btn" data-i18n="check_msg_btn">Check message</button>
+          <button type="button" id="clear-msg-btn" class="secondary-btn" data-i18n="clear_btn">Clear</button>
+        </div>
+      </div>
+
+      <div id="msg-loading" class="loading-box hidden" role="status" aria-live="polite">
+        Checking message...
+      </div>
+
+      <div id="msg-error" class="error-box hidden" role="alert"></div>
+
+      <div id="msg-result" class="card hidden" aria-live="polite">
+        <h3 data-i18n="msg_result_title">Message Check Result</h3>
+
+        <div class="risk-meter-box">
+          <div class="risk-header">
+            <span id="msg-risk-badge" class="risk-badge none_found">NO KNOWN RED FLAG FOUND</span>
+            <span id="msg-risk-score" class="risk-percent">0 / 100</span>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div id="msg-meter-fill" class="meter-fill none_found"></div>
+          </div>
+          <p class="muted-note" data-i18n="rule_score_note">Rule-based red-flag score (not a trained AI model).</p>
+        </div>
+
+        <div>
+          <h3 data-i18n="red_flags_heading">Red flags found</h3>
+          <ul id="msg-flags-list" class="reason-list"></ul>
+        </div>
+
+        <div>
+          <h3 data-i18n="official_step_heading">Official next step</h3>
+          <ul id="msg-facts-list" class="reason-list"></ul>
+        </div>
+
+        <div class="honest-note">
+          <p><strong data-i18n="honest_limits_label">Honest limits:</strong> <span id="msg-limits-note"></span></p>
         </div>
       </div>
     </section>
 
     <!-- APK SCANNER SCREEN -->
     <section id="apk-screen" class="hidden" aria-label="APK scanner">
-      <button type="button" id="back-home-btn" class="secondary-btn">← Back to Home</button>
+      <button type="button" id="back-home-btn" class="secondary-btn" data-i18n="back_home">← Back to Home</button>
 
       <div class="card">
-        <h2>APK Scanner</h2>
-        <p class="privacy-text">
+        <h2 data-i18n="apk_title">APK Scanner</h2>
+        <p class="privacy-text" data-i18n="apk_privacy">
           We only read the app's permission list. Your APK is never run, never installed, and never stored.
         </p>
 
-        <label for="apk-file-input" class="primary-btn" id="apk-upload-label">
+        <label for="apk-file-input" class="primary-btn" id="apk-upload-label" data-i18n="apk_upload_btn">
           Upload APK file
         </label>
         <input
@@ -696,7 +835,7 @@
           accept=".apk,application/vnd.android.package-archive"
           class="visually-hidden"
         />
-        <p class="muted-note" id="selected-file-label">Maximum file size: 100 MB.</p>
+        <p class="muted-note" id="selected-file-label" data-i18n="apk_max_size">Maximum file size: 100 MB.</p>
       </div>
 
       <div id="apk-loading" class="loading-box hidden" role="status" aria-live="polite">
@@ -707,7 +846,7 @@
 
       <!-- RESULT CARD (shared by APK upload and Manual backup) -->
       <div id="scan-result" class="card hidden" aria-live="polite">
-        <h3>Scan Result</h3>
+        <h3 data-i18n="apk_result_title">Scan Result</h3>
         <div id="result-meta" class="meta-strip"></div>
 
         <div class="risk-meter-box">
@@ -718,17 +857,17 @@
           <div class="meter-track" aria-hidden="true">
             <div id="meter-fill" class="meter-fill low"></div>
           </div>
-          <p class="muted-note">Trained model score from Android permissions.</p>
+          <p class="muted-note" data-i18n="apk_model_note">Trained model score from Android permissions.</p>
           <p id="coverage-note" class="muted-note hidden"></p>
         </div>
 
         <div>
-          <h3>Reasons in simple words</h3>
+          <h3 data-i18n="apk_reasons_heading">Reasons in simple words</h3>
           <ul id="dangerous-list" class="reason-list"></ul>
         </div>
 
         <div id="unknown-section" class="hidden">
-          <h3>Unknown permissions (not guessed)</h3>
+          <h3 data-i18n="apk_unknown_heading">Unknown permissions (not guessed)</h3>
           <ul id="unknown-list" class="perm-list"></ul>
         </div>
 
@@ -738,33 +877,71 @@
         </details>
 
         <div class="honest-note">
-          <p><strong>Honest model limits:</strong> <span id="result-limits-note"></span></p>
-          <p>For real cybercrime help, call <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong>.</p>
+          <p><strong data-i18n="apk_limits_label">Honest model limits:</strong> <span id="result-limits-note"></span></p>
+          <p data-i18n="official_help_line">For real cybercrime help, call <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong>.</p>
         </div>
       </div>
 
       <!-- BACKUP MANUAL TICK LIST -->
       <div class="card">
-        <h3>Backup: Tick permissions manually</h3>
-        <p class="privacy-text">
+        <h3 data-i18n="manual_title">Backup: Tick permissions manually</h3>
+        <p class="privacy-text" data-i18n="manual_privacy">
           Cannot upload the APK file? Tick the permissions shown on your phone.
           Uses the same trained model on ticked permissions.
         </p>
 
         <div id="manual-tick-list" class="tick-list"></div>
 
-        <button type="button" id="check-manual-btn" class="primary-btn">
+        <button type="button" id="check-manual-btn" class="primary-btn" data-i18n="manual_check_btn">
           Check ticked permissions
         </button>
       </div>
     </section>
 
+    <!-- FAMILY ALERT SCREEN -->
+    <section id="family-screen" class="hidden" aria-label="Family alert">
+      <button type="button" id="family-back-home-btn" class="secondary-btn" data-i18n="back_home">← Back to Home</button>
+
+      <div class="card">
+        <h2 data-i18n="family_title">Family Alert</h2>
+        <p class="privacy-text" data-i18n="family_limit">
+          A web page cannot send WhatsApp by itself. There is no auto-send—this only opens WhatsApp with your ready message so you can check and tap Send.
+        </p>
+
+        <label for="family-phone" class="tick-title" data-i18n="family_phone_label">Family WhatsApp number</label>
+        <input
+          id="family-phone"
+          type="tel"
+          inputmode="tel"
+          class="call-textarea"
+          placeholder="Example: 919876543210 or 9876543210"
+        />
+        <p class="muted-note" data-i18n="family_phone_hint">Enter a 10-digit Indian mobile number or include country code (91).</p>
+
+        <label for="family-message" class="tick-title" data-i18n="family_msg_label">Message preview</label>
+        <textarea
+          id="family-message"
+          class="call-textarea"
+          rows="4"
+        ></textarea>
+
+        <label for="family-approve-check" class="tick-row">
+          <input type="checkbox" id="family-approve-check" />
+          <span class="tick-title" data-i18n="family_approve_label">I checked this message and number</span>
+        </label>
+
+        <button type="button" id="open-whatsapp-btn" class="primary-btn" disabled data-i18n="family_open_btn">
+          Open WhatsApp with ready message
+        </button>
+      </div>
+    </section>
+
     <footer class="honest-note">
-      <p>
+      <p data-i18n="footer_honest">
         <strong>Honest note:</strong> KAVACH is a student project, not an official helpline.
         For real cybercrime help, call <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong>.
       </p>
-      <p>
+      <p data-i18n="footer_limits">
         <strong>Limits:</strong> A browser cannot listen to a live phone call—Call companion works only
         from what you type or speak into this page. A web page cannot send WhatsApp by itself—Family
         alert only opens WhatsApp with a ready message.
@@ -773,50 +950,352 @@
   </main>
 
   <script>
-    // Live Render backend URL (replace YOUR-RENDER-SERVICE after creating your Render service; use "http://localhost:8000" for local testing)
-    const API_BASE = "https://kavach-production-82d90f8b.up.railway.app";
+    // Live Railway backend URL (uses localhost:8000 when testing locally)
+    const LIVE_API_BASE = "https://kavach-production-82d90f8b.up.railway.app";
+    const API_BASE =
+      window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+        ? "http://localhost:8000"
+        : LIVE_API_BASE;
+
     const MAX_APK_BYTES = 100 * 1024 * 1024;
     const WAKEUP_NOTICE_MS = 4000;
     const REQUEST_TIMEOUT_MS = 60000;
     const APK_TIMEOUT_MS = 90000;
 
+    let currentLang = "en";
+    let lastCallData = null;
+    let lastMsgData = null;
+    let lastApkState = null;
+    let lastSelectedFileName = "";
+    let familyMessageDirty = false;
+    let recognition = null;
+    let isListening = false;
+
+    const I18N = {
+      en: {
+        tagline: "Your AI bodyguard against phone and message scams.",
+        nav_call_title: "Call companion",
+        nav_call_sub: "Check suspicious call words (type or speak)",
+        nav_apk_title: "APK scanner",
+        nav_apk_sub: "Check an Android APK before installing",
+        nav_msg_title: "Message checker",
+        nav_msg_sub: "Check suspicious SMS or WhatsApp text",
+        nav_train_title: "Training",
+        nav_family_title: "Family alert",
+        nav_family_sub: "Prepare a WhatsApp alert for family",
+        coming_next: "Coming in next step",
+        back_home: "← Back to Home",
+        call_title: "Call Companion",
+        call_privacy:
+          "A browser cannot listen to a real phone call. This only reads what you type or speak into this page.",
+        try_example: "Try an example",
+        call_ex_1: "Example 1: Digital arrest call",
+        call_ex_2: "Example 2: Bank OTP call",
+        call_ex_3: "Example 3: Normal delivery call",
+        mic_start: "Speak into mic (en-IN)",
+        mic_stop: "Stop listening",
+        mic_listening: "Listening (en-IN)... Speak what the caller is saying.",
+        mic_unsupported: "Voice input is not supported in this browser. Typing or pasting still works.",
+        mic_denied: "Microphone permission was blocked. You can still type or paste below.",
+        call_input_label: "What is the caller saying?",
+        call_placeholder:
+          "Example: They say they are CBI police, a parcel has illegal goods, and I am under digital arrest...",
+        check_call_btn: "Check caller words",
+        clear_btn: "Clear",
+        call_result_title: "Call Check Result",
+        rule_score_note: "Rule-based red-flag score (not a trained AI model).",
+        red_flags_heading: "Red flags found",
+        official_step_heading: "Official next step",
+        honest_limits_label: "Honest limits:",
+        msg_title: "Message Checker",
+        msg_privacy:
+          "Paste any suspicious SMS or WhatsApp message below. We check it for known scam tricks using rules.",
+        msg_ex_1: "Example 1: Fake bank KYC link message",
+        msg_ex_2: "Example 2: Prize winner message",
+        msg_ex_3: "Example 3: Normal delivery message",
+        msg_input_label: "Paste the SMS or WhatsApp message",
+        msg_placeholder: "Example: Your bank KYC expired today, click this link and enter OTP...",
+        check_msg_btn: "Check message",
+        msg_result_title: "Message Check Result",
+        apk_title: "APK Scanner",
+        apk_privacy:
+          "We only read the app's permission list. Your APK is never run, never installed, and never stored.",
+        apk_upload_btn: "Upload APK file",
+        apk_max_size: "Maximum file size: 100 MB.",
+        apk_result_title: "Scan Result",
+        apk_model_note: "Trained model score from Android permissions.",
+        apk_reasons_heading: "Reasons in simple words",
+        apk_unknown_heading: "Unknown permissions (not guessed)",
+        apk_limits_label: "Honest model limits:",
+        official_help_line:
+          "For real cybercrime help, call <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong>.",
+        manual_title: "Backup: Tick permissions manually",
+        manual_privacy:
+          "Cannot upload the APK file? Tick the permissions shown on your phone. Uses the same trained model on ticked permissions.",
+        manual_check_btn: "Check ticked permissions",
+        footer_honest:
+          "<strong>Honest note:</strong> KAVACH is a student project, not an official helpline. For real cybercrime help, call <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong>.",
+        footer_limits:
+          "<strong>Limits:</strong> A browser cannot listen to a live phone call—Call companion works only from what you type or speak into this page. A web page cannot send WhatsApp by itself—Family alert only opens WhatsApp with a ready message.",
+        no_flag_call_note:
+          "No known red flag found in these words. Never assume a call is safe—stay careful and check official sites yourself.",
+        no_flag_msg_note:
+          "No known red flag found in this message. Never assume a message is safe—stay careful and check official sites yourself.",
+        matched_words_prefix: "Matched words",
+        source_prefix: "Source",
+        checking_call: "Checking caller words...",
+        checking_msg: "Checking message...",
+        checking_apk: "Reading APK permissions safely...",
+        checking_manual: "Checking ticked permissions...",
+        wakeup_wait:
+          "Waking up the free KAVACH server... This can take 30 to 60 seconds on the first try. Please wait.",
+        server_checking: "Checking KAVACH server... (free servers take ~30s to wake up)",
+        server_ready: "KAVACH server is awake and ready.",
+        server_sleeping:
+          "KAVACH server may be sleeping—first check can take 30 to 60 seconds to wake up.",
+        err_empty_call: "Please type or paste what the caller is saying.",
+        err_empty_msg: "Please paste an SMS or WhatsApp message to check.",
+        err_no_tick: "Please tick at least one permission below before checking.",
+        err_apk_size: "This file is larger than 100 MB. Please choose an APK under 100 MB.",
+        err_request_failed: "Request failed. Please try again.",
+        wakeup_unreachable:
+          "The KAVACH server is still waking up or unreachable right now. Please wait 30 to 60 seconds and try again. Need urgent help? Call 1930 or visit cybercrime.gov.in.",
+        apk_selected_prefix: "Selected",
+        apk_meta_file: "File",
+        apk_meta_size: "Size",
+        apk_meta_perms: "Permissions",
+        apk_manual_meta_fmt: "Manual check ({n} ticked permissions) — uses the same trained model.",
+        apk_risk_high: "HIGH RISK",
+        apk_risk_medium: "MEDIUM RISK",
+        apk_risk_low: "LOW RISK",
+        apk_coverage_fmt: "{m} of {t} permissions matched the model",
+        apk_no_dangerous: "No common scam-related dangerous permissions were found in this list.",
+        apk_full_summary_fmt: "Full permission list inside this APK ({n})",
+        apk_zero_perms: "This APK requested zero permissions in AndroidManifest.xml.",
+        apk_unknown_tag: "(unknown to model)",
+        apk_limits_text: "",
+        family_title: "Family Alert",
+        family_limit:
+          "A web page cannot send WhatsApp by itself. There is no auto-send—this only opens WhatsApp with your ready message so you can check and tap Send.",
+        family_phone_label: "Family WhatsApp number",
+        family_phone_placeholder: "Example: 919876543210 or 9876543210",
+        family_phone_hint: "Enter a 10-digit Indian mobile number or include country code (91).",
+        family_msg_label: "Message preview",
+        family_default_msg:
+          "KAVACH Alert: I received a suspicious call or message and stopped. Please call me back to check before I take any action.",
+        family_approve_label: "I checked this message and number",
+        family_open_btn: "Open WhatsApp with ready message"
+      },
+      ta: {
+        tagline: "போன் மற்றும் செய்தி மோசடிகளில் இருந்து குடும்பத்தை காக்கும் AI உதவியாளர்.",
+        nav_call_title: "கால் துணை",
+        nav_call_sub: "சந்தேக கால் வார்த்தைகளை சோதிக்க (டைப் அல்லது பேச்சு)",
+        nav_apk_title: "APK ஸ்கேனர்",
+        nav_apk_sub: "இன்ஸ்டால் செய்யும் முன் Android APK-ஐ சோதிக்க",
+        nav_msg_title: "செய்தி சோதனை",
+        nav_msg_sub: "சந்தேக SMS அல்லது WhatsApp செய்தியை சோதிக்க",
+        nav_train_title: "பயிற்சி",
+        nav_family_title: "குடும்ப எச்சரிக்கை",
+        nav_family_sub: "குடும்பத்திற்கு WhatsApp எச்சரிக்கை தயாரிக்க",
+        coming_next: "அடுத்த கட்டத்தில் வரும்",
+        back_home: "← முகப்புக்குத் திரும்பு",
+        call_title: "கால் துணை",
+        call_privacy:
+          "உண்மையான போன் காலை பிரவுசரால் கேட்க முடியாது. நீங்கள் இந்தப் பக்கத்தில் டைப் செய்யும் அல்லது பேசும் வார்த்தைகளை மட்டுமே இது பார்க்கும்.",
+        try_example: "உதாரணம் முயற்சிக்கவும்",
+        call_ex_1: "உதாரணம் 1: டிஜிட்டல் கைது கால்",
+        call_ex_2: "உதாரணம் 2: வங்கி OTP கால்",
+        call_ex_3: "உதாரணம் 3: சாதாரண டெலிவரி கால்",
+        mic_start: "மைக்கில் பேசவும் (ta-IN)",
+        mic_stop: "பேசுவதை நிறுத்தவும்",
+        mic_listening: "கேட்கிறது (ta-IN)... அழைப்பவர் சொல்வதைப் பேசுங்கள்.",
+        mic_unsupported: "இந்த பிரவுசரில் குரல் உள்ளீடு ஆதரிக்கப்படவில்லை. கீழே டைப் அல்லது பேஸ்ட் செய்யலாம்.",
+        mic_denied: "மைக் அனுமதி மறுக்கப்பட்டது. கீழே டைப் அல்லது பேஸ்ட் செய்யலாம்.",
+        call_input_label: "அழைப்பவர் என்ன சொல்கிறார்?",
+        call_placeholder:
+          "உதாரணம்: CBI போலீஸ் என்று சொல்கிறார்கள், பார்சலில் சட்டவிரோத பொருள் உள்ளதாம், டிஜிட்டல் கைது என்கிறார்கள்...",
+        check_call_btn: "வார்த்தைகளை சோதிக்கவும்",
+        clear_btn: "அழிக்கவும்",
+        call_result_title: "கால் சோதனை முடிவு",
+        rule_score_note: "விதி அடிப்படையிலான மதிப்பீடு (பயிற்சி பெற்ற AI மாடல் அல்ல).",
+        red_flags_heading: "கண்டறியப்பட்ட ஆபத்து அறிகுறிகள்",
+        official_step_heading: "அதிகாரப்பூர்வ அடுத்த படி",
+        honest_limits_label: "நேர்மையான வரம்புகள்:",
+        msg_title: "செய்தி சோதனை",
+        msg_privacy:
+          "சந்தேகத்திற்குரிய SMS அல்லது WhatsApp செய்தியை கீழே ஒட்டவும். தெரிந்த மோசடி அறிகுறிகள் உள்ளதா என விதிகள் மூலம் சோதிப்போம்.",
+        msg_ex_1: "உதாரணம் 1: போலி வங்கி KYC லிங்க் செய்தி",
+        msg_ex_2: "உதாரணம் 2: பரிசு வென்றதாக வரும் செய்தி",
+        msg_ex_3: "உதாரணம் 3: சாதாரண டெலிவரி செய்தி",
+        msg_input_label: "SMS அல்லது WhatsApp செய்தியை ஒட்டவும்",
+        msg_placeholder: "உதாரணம்: உங்கள் வங்கி KYC முடிந்தது, இந்த லிங்கை கிளிக் செய்து OTP போடுங்கள்...",
+        check_msg_btn: "செய்தியை சோதிக்கவும்",
+        msg_result_title: "செய்தி சோதனை முடிவு",
+        apk_title: "APK ஸ்கேனர்",
+        apk_privacy:
+          "செயலியின் அனுமதி பட்டியலை மட்டுமே படிக்கிறோம். உங்கள் APK இயக்கப்படாது, இன்ஸ்டால் செய்யப்படாது, சேமிக்கப்படாது.",
+        apk_upload_btn: "APK கோப்பை பதிவேற்றவும்",
+        apk_max_size: "அதிகபட்ச கோப்பு அளவு: 100 MB.",
+        apk_result_title: "ஸ்கேன் முடிவு",
+        apk_model_note: "Android அனுமதிகளில் இருந்து பயிற்சி பெற்ற மாடல் மதிப்பீடு.",
+        apk_reasons_heading: "எளிய வார்த்தைகளில் காரணங்கள்",
+        apk_unknown_heading: "அறியப்படாத அனுமதிகள் (யூகிக்கப்படவில்லை)",
+        apk_limits_label: "மாடல் வரம்புகள்:",
+        official_help_line:
+          "உண்மையான சைபர் குற்ற உதவிக்கு <strong>1930</strong> எண்ணை அழைக்கவும் அல்லது <strong>cybercrime.gov.in</strong> பார்க்கவும்.",
+        manual_title: "மாற்று வழி: அனுமதிகளை கையால் டிக் செய்யவும்",
+        manual_privacy:
+          "APK பதிவேற்ற முடியவில்லையா? போனில் காட்டும் அனுமதிகளை டிக் செய்யவும். டிக் செய்தவற்றிற்கும் அதே பயிற்சி பெற்ற மாடல் பயன்படும்.",
+        manual_check_btn: "டிக் செய்த அனுமதிகளை சோதிக்கவும்",
+        footer_honest:
+          "<strong>நேர்மையான குறிப்பு:</strong> KAVACH ஒரு மாணவர் திட்டம், அதிகாரப்பூர்வ உதவி மையம் அல்ல. உண்மையான சைபர் குற்ற உதவிக்கு <strong>1930</strong> அழைக்கவும் அல்லது <strong>cybercrime.gov.in</strong> பார்க்கவும்.",
+        footer_limits:
+          "<strong>வரம்புகள்:</strong> நேரடி போன் காலை பிரவுசரால் கேட்க முடியாது—நீங்கள் டைப் செய்யும் அல்லது பேசும் வார்த்தைகளை மட்டுமே கால் துணை பார்க்கும். இணையப்பக்கத்தால் தானாக WhatsApp அனுப்ப முடியாது—குடும்ப எச்சரிக்கை தயாரான செய்தியுடன் WhatsApp-ஐ மட்டுமே திறக்கும்.",
+        no_flag_call_note:
+          "இந்த வார்த்தைகளில் அறியப்பட்ட ஆபத்து அறிகுறி எதுவும் காணப்படவில்லை. இதை பாதுகாப்பானது என நினைக்காதீர்கள்—கவனமாக இருந்து அதிகாரப்பூர்வ தளங்களை நீங்களே சரிபார்க்கவும்.",
+        no_flag_msg_note:
+          "இந்தச் செய்தியில் அறியப்பட்ட ஆபத்து அறிகுறி எதுவும் காணப்படவில்லை. இதை பாதுகாப்பானது என நினைக்காதீர்கள்—கவனமாக இருந்து அதிகாரப்பூர்வ தளங்களை நீங்களே சரிபார்க்கவும்.",
+        matched_words_prefix: "பொருந்திய வார்த்தைகள்",
+        source_prefix: "ஆதாரம்",
+        checking_call: "வார்த்தைகளை சோதிக்கிறது...",
+        checking_msg: "செய்தியை சோதிக்கிறது...",
+        checking_apk: "APK அனுமதிகளை பாதுகாப்பாகப் படிக்கிறது...",
+        checking_manual: "டிக் செய்த அனுமதிகளை சோதிக்கிறது...",
+        wakeup_wait:
+          "இலவச KAVACH சர்வர் விழித்தெழுகிறது... முதல் முறை 30 முதல் 60 வினாடிகள் ஆகலாம். காத்திருக்கவும்.",
+        server_checking: "KAVACH சர்வர் சரிபார்க்கப்படுகிறது... (இலவச சர்வர் ~30 வினாடிகள் ஆகலாம்)",
+        server_ready: "KAVACH சர்வர் தயாராக உள்ளது.",
+        server_sleeping:
+          "KAVACH சர்வர் தூங்கிக்கொண்டிருக்கலாம்—முதல் சோதனைக்கு 30 முதல் 60 வினாடிகள் ஆகலாம்.",
+        err_empty_call: "அழைப்பவர் என்ன சொல்கிறார் என்பதை டைப் செய்யவும் அல்லது பேசவும்.",
+        err_empty_msg: "சோதிக்க வேண்டிய SMS அல்லது WhatsApp செய்தியை ஒட்டவும்.",
+        err_no_tick: "சோதிப்பதற்கு முன் குறைந்தது ஒரு அனுமதியையாவது டிக் செய்யவும்.",
+        err_apk_size: "இந்தக் கோப்பு 100 MB-ஐ விட பெரியது. 100 MB-க்கு குறைவான APK-ஐத் தேர்ந்தெடுக்கவும்.",
+        err_request_failed: "கோரிக்கை தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்.",
+        wakeup_unreachable:
+          "KAVACH சர்வர் இன்னும் விழித்தெழுகிறது அல்லது இணைக்க முடியவில்லை. 30 முதல் 60 வினாடிகள் காத்திருந்து மீண்டும் முயற்சிக்கவும். அவசர உதவிக்கு 1930 அல்லது cybercrime.gov.in பார்க்கவும்.",
+        apk_selected_prefix: "தேர்ந்தெடுத்த கோப்பு",
+        apk_meta_file: "கோப்பு",
+        apk_meta_size: "அளவு",
+        apk_meta_perms: "அனுமதிகள்",
+        apk_manual_meta_fmt: "கையால் சோதனை ({n} டிக் செய்த அனுமதிகள்) — அதே பயிற்சி பெற்ற மாடல் பயன்படுகிறது.",
+        apk_risk_high: "அதிக ஆபத்து",
+        apk_risk_medium: "நடுத்தர ஆபத்து",
+        apk_risk_low: "குறைந்த ஆபத்து",
+        apk_coverage_fmt: "{t} அனுமதிகளில் {m} மாடலுடன் பொருந்தின",
+        apk_no_dangerous: "இந்தப் பட்டியலில் மோசடி தொடர்பான பொதுவான ஆபத்தான அனுமதிகள் எதுவும் காணப்படவில்லை.",
+        apk_full_summary_fmt: "இந்த APK-க்குள் உள்ள முழு அனுமதிப் பட்டியல் ({n})",
+        apk_zero_perms: "இந்த APK எந்த அனுமதியையும் கேட்கவில்லை.",
+        apk_unknown_tag: "(மாடலுக்குத் தெரியாதது)",
+        apk_limits_text:
+          "NATICUSdroid அனுமதிகளில் பயிற்சி பெற்ற Random Forest மாடல். சாதாரண சோதனைகளில் 96.95% துல்லியம், ஆனால் கடினமான 20 வழக்குகளில் 12 மட்டுமே. அமைதியான மோசடி செயலிகளை தவறவிடலாம்; உண்மையான SMS மற்றும் caller ID செயலிகளை தவறாக எச்சரிக்கலாம். (குறிப்பு: அனுமதி விளக்கங்கள் ஆங்கிலத்தில் காட்டப்படுகின்றன.)",
+        family_title: "குடும்ப எச்சரிக்கை",
+        family_limit:
+          "இணையப்பக்கத்தால் தானாக WhatsApp அனுப்ப முடியாது. தானியங்கி அனுப்புதல் இல்லை—நீங்கள் சரிபார்த்த பிறகே தயாரான செய்தியுடன் WhatsApp திறக்கும்.",
+        family_phone_label: "குடும்ப WhatsApp எண்",
+        family_phone_placeholder: "உதாரணம்: 919876543210 அல்லது 9876543210",
+        family_phone_hint: "10 இலக்க மொபைல் எண் அல்லது நாட்டின் குறியீட்டுடன் (91) உள்ளிடவும்.",
+        family_msg_label: "செய்தி முன்னோட்டம்",
+        family_default_msg:
+          "KAVACH எச்சரிக்கை: எனக்கு சந்தேகத்திற்குரிய கால் அல்லது செய்தி வந்தது, அதை நிறுத்திவிட்டேன். எந்த முடிவும் எடுக்கும் முன் என்னை அழைத்துப் பேசுங்கள்.",
+        family_approve_label: "நான் இந்தச் செய்தியையும் எண்ணையும் சரிபார்த்துவிட்டேன்",
+        family_open_btn: "தயாரான செய்தியுடன் WhatsApp திறக்கவும்"
+      }
+    };
+
     const MANUAL_PERMISSIONS = [
-      { perm: "android.permission.SEND_SMS", label: "Send SMS messages" },
-      { perm: "android.permission.READ_SMS", label: "Read your SMS / OTPs" },
-      { perm: "android.permission.RECEIVE_SMS", label: "Catch new SMS / OTPs silently" },
-      { perm: "android.permission.READ_PHONE_STATE", label: "Read phone number & call status" },
-      { perm: "android.permission.RECEIVE_BOOT_COMPLETED", label: "Start automatically when phone turns on" },
-      { perm: "android.permission.REQUEST_INSTALL_PACKAGES", label: "Install other APK apps" },
-      { perm: "android.permission.SYSTEM_ALERT_WINDOW", label: "Show pop-ups over other apps" },
-      { perm: "android.permission.READ_CONTACTS", label: "Read saved contacts" },
-      { perm: "android.permission.RECORD_AUDIO", label: "Use microphone / record audio" },
-      { perm: "android.permission.CAMERA", label: "Use camera" },
-      { perm: "android.permission.ACCESS_FINE_LOCATION", label: "Track exact GPS location" },
-      { perm: "android.permission.INTERNET", label: "Connect to the internet" },
-      { perm: "android.permission.ACCESS_NETWORK_STATE", label: "Check Wi-Fi or mobile data status" }
+      { perm: "android.permission.SEND_SMS", label: "Send SMS messages", label_ta: "SMS செய்தி அனுப்ப" },
+      { perm: "android.permission.READ_SMS", label: "Read your SMS / OTPs", label_ta: "உங்கள் SMS / OTP படிக்க" },
+      { perm: "android.permission.RECEIVE_SMS", label: "Catch new SMS / OTPs silently", label_ta: "புதிய SMS / OTP-களை பெற" },
+      { perm: "android.permission.READ_PHONE_STATE", label: "Read phone number & call status", label_ta: "போன் எண் மற்றும் கால் நிலை படிக்க" },
+      { perm: "android.permission.RECEIVE_BOOT_COMPLETED", label: "Start automatically when phone turns on", label_ta: "போன் ஆன் ஆகும்போது தானாக தொடங்க" },
+      { perm: "android.permission.REQUEST_INSTALL_PACKAGES", label: "Install other APK apps", label_ta: "மற்ற APK செயலிகளை நிறுவ" },
+      { perm: "android.permission.SYSTEM_ALERT_WINDOW", label: "Show pop-ups over other apps", label_ta: "மற்ற செயலிகளின் மேல் பாப்-அப் காட்ட" },
+      { perm: "android.permission.READ_CONTACTS", label: "Read saved contacts", label_ta: "சேமித்த தொடர்புகளை படிக்க" },
+      { perm: "android.permission.RECORD_AUDIO", label: "Use microphone / record audio", label_ta: "மைக் / ஆடியோ பதிவு செய்ய" },
+      { perm: "android.permission.CAMERA", label: "Use camera", label_ta: "கேமரா பயன்படுத்த" },
+      { perm: "android.permission.ACCESS_FINE_LOCATION", label: "Track exact GPS location", label_ta: "துல்லிய GPS இடம் அறிய" },
+      { perm: "android.permission.INTERNET", label: "Connect to the internet", label_ta: "இணையத்தில் இணைய" },
+      { perm: "android.permission.ACCESS_NETWORK_STATE", label: "Check Wi-Fi or mobile data status", label_ta: "Wi-Fi / மொபைல் டேட்டா நிலை அறிய" }
     ];
+
+    const CALL_EXAMPLES = {
+      digital_arrest:
+        "This is Inspector Sharma from CBI Cyber Crime. A parcel in your name with illegal goods was seized. You are under digital arrest. Do not disconnect and do not tell your family. We will arrest you today unless you transfer money Rs 50,000 for verification.",
+      bank_otp:
+        "Hello, calling from your bank. Your KYC needs updating immediately. Share your OTP and ATM PIN right now, or share your screen and install this APK from the link I sent.",
+      normal_delivery:
+        "Hello, I am from the courier delivery team. I am outside your building gate with your order. Please come down or tell the security guard."
+    };
+
+    const MESSAGE_EXAMPLES = {
+      bank_kyc:
+        "Dear customer, your bank KYC is expired today and your account will be blocked. Click http://kyc-bank-verify.example.com and enter your OTP immediately.",
+      prize_winner:
+        "Congratulations! You have won Rs 25,00,000 in a lucky draw lottery! Pay Rs 2,500 processing fee now to claim your prize.",
+      normal_delivery:
+        "Your package from BlueDart is out for delivery today. Our courier will call when outside your building gate."
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
 
     const homeScreen = document.getElementById("home-screen");
     const callScreen = document.getElementById("call-screen");
+    const msgScreen = document.getElementById("message-screen");
     const apkScreen = document.getElementById("apk-screen");
+    const langEnBtn = document.getElementById("lang-en-btn");
+    const langTaBtn = document.getElementById("lang-ta-btn");
     const serverStatusPill = document.getElementById("server-status-pill");
     const statusBanner = document.getElementById("status-banner");
+
     const openCallBtn = document.getElementById("open-call-companion-btn");
+    const openApkBtn = document.getElementById("open-apk-scanner-btn");
+    const openMsgBtn = document.getElementById("open-message-checker-btn");
+
     const callBackHomeBtn = document.getElementById("call-back-home-btn");
+    const callMicBtn = document.getElementById("call-mic-btn");
+    const callMicStatus = document.getElementById("call-mic-status");
     const callTranscript = document.getElementById("call-transcript");
     const checkCallBtn = document.getElementById("check-call-btn");
     const clearCallBtn = document.getElementById("clear-call-btn");
     const callLoading = document.getElementById("call-loading");
     const callError = document.getElementById("call-error");
     const callResult = document.getElementById("call-result");
-    const callRiskBadge = document.getElementById("call-risk-badge");
-    const callRiskScore = document.getElementById("call-risk-score");
-    const callMeterFill = document.getElementById("call-meter-fill");
-    const callFlagsList = document.getElementById("call-flags-list");
-    const callFactsList = document.getElementById("call-facts-list");
-    const callLimitsNote = document.getElementById("call-limits-note");
-    const callLanguageNote = document.getElementById("call-language-note");
-    const openApkBtn = document.getElementById("open-apk-scanner-btn");
+    const callRefs = {
+      errorEl: callError,
+      resultEl: callResult,
+      badgeEl: document.getElementById("call-risk-badge"),
+      scoreEl: document.getElementById("call-risk-score"),
+      fillEl: document.getElementById("call-meter-fill"),
+      flagsEl: document.getElementById("call-flags-list"),
+      factsEl: document.getElementById("call-facts-list"),
+      limitsEl: document.getElementById("call-limits-note"),
+      langNoteEl: document.getElementById("call-language-note"),
+      noFlagKey: "no_flag_call_note"
+    };
+
+    const msgBackHomeBtn = document.getElementById("msg-back-home-btn");
+    const msgInput = document.getElementById("msg-input");
+    const checkMsgBtn = document.getElementById("check-msg-btn");
+    const clearMsgBtn = document.getElementById("clear-msg-btn");
+    const msgLoading = document.getElementById("msg-loading");
+    const msgError = document.getElementById("msg-error");
+    const msgResult = document.getElementById("msg-result");
+    const msgRefs = {
+      errorEl: msgError,
+      resultEl: msgResult,
+      badgeEl: document.getElementById("msg-risk-badge"),
+      scoreEl: document.getElementById("msg-risk-score"),
+      fillEl: document.getElementById("msg-meter-fill"),
+      flagsEl: document.getElementById("msg-flags-list"),
+      factsEl: document.getElementById("msg-facts-list"),
+      limitsEl: document.getElementById("msg-limits-note"),
+      langNoteEl: null,
+      noFlagKey: "no_flag_msg_note"
+    };
+
     const backHomeBtn = document.getElementById("back-home-btn");
     const apkInput = document.getElementById("apk-file-input");
     const selectedFileLabel = document.getElementById("selected-file-label");
@@ -838,167 +1317,238 @@
     const manualTickList = document.getElementById("manual-tick-list");
     const checkManualBtn = document.getElementById("check-manual-btn");
 
-    // Populate backup manual tick list
-    MANUAL_PERMISSIONS.forEach((item, idx) => {
-      const label = document.createElement("label");
-      label.className = "tick-row";
-      label.setAttribute("for", `manual-perm-${idx}`);
+    const openFamilyBtn = document.getElementById("open-family-alert-btn");
+    const familyScreen = document.getElementById("family-screen");
+    const familyBackHomeBtn = document.getElementById("family-back-home-btn");
+    const familyPhone = document.getElementById("family-phone");
+    const familyMessage = document.getElementById("family-message");
+    const familyApproveCheck = document.getElementById("family-approve-check");
+    const openWhatsappBtn = document.getElementById("open-whatsapp-btn");
 
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.id = `manual-perm-${idx}`;
-      checkbox.value = item.perm;
+    const HTML_KEYS = new Set(["official_help_line", "footer_honest", "footer_limits"]);
 
-      const textWrap = document.createElement("span");
-      const title = document.createElement("span");
-      title.className = "tick-title";
-      title.textContent = item.label;
+    function buildManualTickList() {
+      const prevChecked = new Set(
+        Array.from(manualTickList.querySelectorAll('input[type="checkbox"]:checked')).map((el) => el.value)
+      );
+      manualTickList.innerHTML = "";
+      MANUAL_PERMISSIONS.forEach((item, idx) => {
+        const label = document.createElement("label");
+        label.className = "tick-row";
+        label.setAttribute("for", `manual-perm-${idx}`);
 
-      const code = document.createElement("span");
-      code.className = "perm-code";
-      code.textContent = item.perm;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = `manual-perm-${idx}`;
+        checkbox.value = item.perm;
+        checkbox.checked = prevChecked.has(item.perm);
 
-      textWrap.appendChild(title);
-      textWrap.appendChild(code);
-      label.appendChild(checkbox);
-      label.appendChild(textWrap);
-      manualTickList.appendChild(label);
+        const textWrap = document.createElement("span");
+        const title = document.createElement("span");
+        title.className = "tick-title";
+        title.textContent = currentLang === "ta" ? item.label_ta : item.label;
+
+        const code = document.createElement("span");
+        code.className = "perm-code";
+        code.textContent = item.perm;
+
+        textWrap.appendChild(title);
+        textWrap.appendChild(code);
+        label.appendChild(checkbox);
+        label.appendChild(textWrap);
+        manualTickList.appendChild(label);
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "ta" ? "ta" : "en";
+      document.documentElement.lang = currentLang;
+
+      langEnBtn.classList.toggle("active", currentLang === "en");
+      langTaBtn.classList.toggle("active", currentLang === "ta");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        const val = t(key);
+        if (HTML_KEYS.has(key)) {
+          el.innerHTML = val;
+        } else {
+          el.textContent = val;
+        }
+      });
+
+      callTranscript.placeholder = t("call_placeholder");
+      msgInput.placeholder = t("msg_placeholder");
+      familyPhone.placeholder = t("family_phone_placeholder");
+      if (!familyMessageDirty) {
+        familyMessage.value = t("family_default_msg");
+      }
+      if (lastSelectedFileName) {
+        selectedFileLabel.textContent = `${t("apk_selected_prefix")}: ${lastSelectedFileName}`;
+      }
+      buildManualTickList();
+      updateMicUi();
+
+      if (serverStatusPill.dataset.state === "ready") {
+        serverStatusPill.textContent = t("server_ready");
+      } else if (serverStatusPill.dataset.state === "sleeping") {
+        serverStatusPill.textContent = t("server_sleeping");
+      } else {
+        serverStatusPill.textContent = t("server_checking");
+      }
+
+      if (recognition && isListening) {
+        recognition.stop();
+      }
+
+      // Refresh visible results in newly chosen language
+      if (lastCallData && !callResult.classList.contains("hidden") && callTranscript.value.trim()) {
+        runCallCheck(false);
+      }
+      if (lastMsgData && !msgResult.classList.contains("hidden") && msgInput.value.trim()) {
+        runMessageCheck(false);
+      }
+      if (lastApkState && !scanResult.classList.contains("hidden")) {
+        renderResult(lastApkState.data, lastApkState.metaInfo, false);
+      }
+    }
+
+    langEnBtn.addEventListener("click", () => applyLanguage("en"));
+    langTaBtn.addEventListener("click", () => applyLanguage("ta"));
+
+    function showScreen(target) {
+      [homeScreen, callScreen, msgScreen, apkScreen, familyScreen].forEach((sec) => {
+        sec.classList.toggle("hidden", sec !== target);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    openCallBtn.addEventListener("click", () => showScreen(callScreen));
+    openMsgBtn.addEventListener("click", () => showScreen(msgScreen));
+    openApkBtn.addEventListener("click", () => showScreen(apkScreen));
+    openFamilyBtn.addEventListener("click", () => showScreen(familyScreen));
+    callBackHomeBtn.addEventListener("click", () => showScreen(homeScreen));
+    msgBackHomeBtn.addEventListener("click", () => showScreen(homeScreen));
+    backHomeBtn.addEventListener("click", () => showScreen(homeScreen));
+    familyBackHomeBtn.addEventListener("click", () => showScreen(homeScreen));
+
+    function updateFamilyButtonState() {
+      const digits = (familyPhone.value || "").replace(/\D/g, "");
+      const hasValidPhone = digits.length >= 10;
+      const hasMsg = familyMessage.value.trim().length > 0;
+      openWhatsappBtn.disabled = !(familyApproveCheck.checked && hasValidPhone && hasMsg);
+    }
+
+    familyPhone.addEventListener("input", updateFamilyButtonState);
+    familyMessage.addEventListener("input", () => {
+      familyMessageDirty = true;
+      updateFamilyButtonState();
+    });
+    familyApproveCheck.addEventListener("change", updateFamilyButtonState);
+
+    openWhatsappBtn.addEventListener("click", () => {
+      if (openWhatsappBtn.disabled) {
+        return;
+      }
+      let digits = (familyPhone.value || "").replace(/\D/g, "");
+      if (digits.length === 10) {
+        digits = `91${digits}`;
+      }
+      const url = `https://wa.me/${digits}?text=${encodeURIComponent(familyMessage.value.trim())}`;
+      window.open(url, "_blank", "noopener,noreferrer");
     });
 
-    // Coming-soon buttons on home screen
     document.querySelectorAll("[data-feature]").forEach((button) => {
       button.addEventListener("click", () => {
-        const featureName = button.getAttribute("data-feature");
-        statusBanner.textContent = `${featureName}: Coming in next step.`;
+        const titleEl = button.querySelector(".btn-title");
+        const name = titleEl ? titleEl.textContent : "";
+        statusBanner.textContent = `${name}: ${t("coming_next")}`;
         statusBanner.classList.add("visible");
       });
     });
 
-    const CALL_EXAMPLES = {
-      digital_arrest:
-        "This is Inspector Sharma from CBI Cyber Crime. A parcel in your name with illegal goods was seized. You are under digital arrest. Do not disconnect and do not tell your family. We will arrest you today unless you transfer money Rs 50,000 for verification.",
-      bank_otp:
-        "Hello, calling from your bank. Your KYC needs updating immediately. Share your OTP and ATM PIN right now, or share your screen and install this APK from the link I sent.",
-      normal_delivery:
-        "Hello, I am from the courier delivery team. I am outside your building gate with your order. Please come down or tell the security guard."
-    };
+    // Voice input on Call Companion (Web Speech API)
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    openCallBtn.addEventListener("click", () => {
-      homeScreen.classList.add("hidden");
-      apkScreen.classList.add("hidden");
-      callScreen.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    callBackHomeBtn.addEventListener("click", () => {
-      callScreen.classList.add("hidden");
-      homeScreen.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    function showCallError(message) {
-      callError.textContent = message;
-      callError.classList.remove("hidden");
-      callResult.classList.add("hidden");
+    function updateMicUi() {
+      if (!SpeechRec) {
+        callMicBtn.disabled = true;
+        callMicBtn.textContent = t("mic_start");
+        callMicStatus.textContent = t("mic_unsupported");
+        callMicStatus.classList.remove("hidden");
+        return;
+      }
+      callMicBtn.disabled = false;
+      callMicBtn.classList.toggle("listening", isListening);
+      callMicBtn.textContent = isListening ? t("mic_stop") : t("mic_start");
     }
 
-    function renderCallResult(data) {
-      callError.classList.add("hidden");
-      callError.textContent = "";
-
-      const score = Number(data.risk_score) || 0;
-      const level = (data.risk_level || "none_found").toLowerCase();
-      callRiskBadge.className = `risk-badge ${level}`;
-      callRiskBadge.textContent = data.risk_label || "No known red flag found in these words";
-      callRiskScore.textContent = `${score} / 100`;
-
-      callMeterFill.className = `meter-fill ${level}`;
-      callMeterFill.style.width = `${score === 0 ? 0 : Math.max(6, Math.min(100, score))}%`;
-
-      callFlagsList.innerHTML = "";
-      if (Array.isArray(data.red_flags) && data.red_flags.length > 0) {
-        data.red_flags.forEach((flag) => {
-          const li = document.createElement("li");
-          li.className = "reason-item";
-
-          const titleEl = document.createElement("div");
-          titleEl.className = "reason-text";
-          titleEl.textContent = `${flag.label} (+${flag.points}): ${flag.reason}`;
-
-          const phraseEl = document.createElement("div");
-          phraseEl.className = "perm-code";
-          phraseEl.textContent = `Matched words: "${flag.matched_phrase}"`;
-
-          li.appendChild(titleEl);
-          li.appendChild(phraseEl);
-          callFlagsList.appendChild(li);
-        });
-      } else {
-        const li = document.createElement("li");
-        li.className = "reason-item";
-        li.style.backgroundColor = "#f8fafc";
-        li.textContent =
-          "No known red flag found in these words. Never assume a call is safe—stay careful and check official sites yourself.";
-        callFlagsList.appendChild(li);
+    callMicBtn.addEventListener("click", () => {
+      if (!SpeechRec) {
+        updateMicUi();
+        return;
+      }
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
       }
 
-      callFactsList.innerHTML = "";
-      (data.official_steps || []).forEach((fact) => {
-        const li = document.createElement("li");
-        li.className = "fact-item";
+      recognition = new SpeechRec();
+      recognition.lang = currentLang === "ta" ? "ta-IN" : "en-IN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
 
-        const textEl = document.createElement("div");
-        textEl.className = "reason-text";
-        const badge = document.createElement("span");
-        badge.className = "fact-id";
-        badge.textContent = fact.id;
-        textEl.appendChild(badge);
-        textEl.appendChild(document.createTextNode(fact.text));
+      recognition.onstart = () => {
+        isListening = true;
+        updateMicUi();
+        callMicStatus.textContent = t("mic_listening");
+        callMicStatus.classList.remove("hidden");
+      };
 
-        const srcEl = document.createElement("div");
-        srcEl.className = "fact-source";
-        srcEl.textContent = "Source: ";
-        const link = document.createElement("a");
-        link.href = fact.source;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = fact.source;
-        srcEl.appendChild(link);
+      recognition.onresult = (event) => {
+        const spoken = Array.from(event.results)
+          .map((r) => (r[0] ? r[0].transcript : ""))
+          .join(" ")
+          .trim();
+        if (spoken) {
+          callTranscript.value = callTranscript.value.trim()
+            ? `${callTranscript.value.trim()} ${spoken}`
+            : spoken;
+        }
+      };
 
-        li.appendChild(textEl);
-        li.appendChild(srcEl);
-        callFactsList.appendChild(li);
-      });
+      recognition.onerror = (event) => {
+        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+          callMicStatus.textContent = t("mic_denied");
+          callMicStatus.classList.remove("hidden");
+        }
+      };
 
-      callLimitsNote.textContent = data.limits_note || "";
-      callLanguageNote.textContent = data.language_note || "";
-      callResult.classList.remove("hidden");
-      callResult.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+      recognition.onend = () => {
+        isListening = false;
+        updateMicUi();
+      };
+
+      try {
+        recognition.start();
+      } catch (err) {
+        isListening = false;
+        updateMicUi();
+      }
+    });
 
     function getWakeupFriendlyError(fallbackMsg) {
-      if (API_BASE.includes("YOUR-RENDER-SERVICE")) {
-        return 'Backend URL is still set to the placeholder Render URL. Replace YOUR-RENDER-SERVICE in API_BASE inside frontend/index.html with your live Render URL (or use "http://localhost:8000" locally).';
-      }
-      return (
-        fallbackMsg ||
-        "The KAVACH server is still waking up (free Render services sleep when idle). Please wait 30 to 60 seconds and try again. Need urgent help? Call 1930 or visit cybercrime.gov.in."
-      );
+      return fallbackMsg || t("wakeup_unreachable");
     }
 
     async function fetchWithWakeup(url, options, loadingEl, initialMsg, timeoutMs = REQUEST_TIMEOUT_MS) {
-      if (API_BASE.includes("YOUR-RENDER-SERVICE")) {
-        throw new Error(getWakeupFriendlyError());
-      }
-
       loadingEl.textContent = initialMsg;
       loadingEl.classList.remove("hidden");
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
       const wakeupTimer = setTimeout(() => {
-        loadingEl.textContent =
-          "Waking up the free KAVACH server... This can take 30 to 60 seconds on the first try. Please wait.";
+        loadingEl.textContent = t("wakeup_wait");
       }, WAKEUP_NOTICE_MS);
 
       try {
@@ -1014,7 +1564,7 @@
           throw new Error(getWakeupFriendlyError());
         }
         if (!res.ok) {
-          const detail = payload && payload.detail ? payload.detail : "Request failed. Please try again.";
+          const detail = payload && payload.detail ? payload.detail : t("err_request_failed");
           throw new Error(detail);
         }
         if (!payload) {
@@ -1022,10 +1572,7 @@
         }
         return payload;
       } catch (err) {
-        if (err && err.name === "AbortError") {
-          throw new Error(getWakeupFriendlyError());
-        }
-        if (err instanceof TypeError) {
+        if ((err && err.name === "AbortError") || err instanceof TypeError) {
           throw new Error(getWakeupFriendlyError());
         }
         throw err;
@@ -1037,19 +1584,14 @@
     }
 
     async function pingServerHealth() {
-      if (API_BASE.includes("YOUR-RENDER-SERVICE")) {
-        serverStatusPill.className = "server-pill waking";
-        serverStatusPill.textContent =
-          "Backend URL not set yet—update API_BASE with your live Render URL before deploying.";
-        return;
-      }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 45000);
       try {
         const res = await fetch(`${API_BASE}/health`, { signal: controller.signal });
         if (res.ok) {
+          serverStatusPill.dataset.state = "ready";
           serverStatusPill.className = "server-pill ready";
-          serverStatusPill.textContent = "KAVACH server is awake and ready.";
+          serverStatusPill.textContent = t("server_ready");
           return;
         }
       } catch (err) {
@@ -1057,17 +1599,94 @@
       } finally {
         clearTimeout(timer);
       }
+      serverStatusPill.dataset.state = "sleeping";
       serverStatusPill.className = "server-pill waking";
-      serverStatusPill.textContent =
-        "KAVACH server may be sleeping—first check can take 30 to 60 seconds to wake up.";
+      serverStatusPill.textContent = t("server_sleeping");
     }
 
-    pingServerHealth();
+    function renderRuleCheckResult(data, refs, shouldScroll = true) {
+      refs.errorEl.classList.add("hidden");
+      refs.errorEl.textContent = "";
 
-    async function runCallCheck() {
+      const score = Number(data.risk_score) || 0;
+      const level = (data.risk_level || "none_found").toLowerCase();
+      refs.badgeEl.className = `risk-badge ${level}`;
+      refs.badgeEl.textContent = data.risk_label || t(refs.noFlagKey);
+      refs.scoreEl.textContent = `${score} / 100`;
+
+      refs.fillEl.className = `meter-fill ${level}`;
+      refs.fillEl.style.width = `${score === 0 ? 0 : Math.max(6, Math.min(100, score))}%`;
+
+      refs.flagsEl.innerHTML = "";
+      if (Array.isArray(data.red_flags) && data.red_flags.length > 0) {
+        data.red_flags.forEach((flag) => {
+          const li = document.createElement("li");
+          li.className = "reason-item";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "reason-text";
+          titleEl.textContent = `${flag.label} (+${flag.points}): ${flag.reason}`;
+
+          const phraseEl = document.createElement("div");
+          phraseEl.className = "perm-code";
+          phraseEl.textContent = `${t("matched_words_prefix")}: "${flag.matched_phrase}"`;
+
+          li.appendChild(titleEl);
+          li.appendChild(phraseEl);
+          refs.flagsEl.appendChild(li);
+        });
+      } else {
+        const li = document.createElement("li");
+        li.className = "reason-item";
+        li.style.backgroundColor = "#f8fafc";
+        li.textContent = t(refs.noFlagKey);
+        refs.flagsEl.appendChild(li);
+      }
+
+      refs.factsEl.innerHTML = "";
+      (data.official_steps || []).forEach((fact) => {
+        const li = document.createElement("li");
+        li.className = "fact-item";
+
+        const textEl = document.createElement("div");
+        textEl.className = "reason-text";
+        const badge = document.createElement("span");
+        badge.className = "fact-id";
+        badge.textContent = fact.id;
+        textEl.appendChild(badge);
+        textEl.appendChild(document.createTextNode(fact.text));
+
+        const srcEl = document.createElement("div");
+        srcEl.className = "fact-source";
+        srcEl.textContent = `${t("source_prefix")}: `;
+        const link = document.createElement("a");
+        link.href = fact.source;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = fact.source;
+        srcEl.appendChild(link);
+
+        li.appendChild(textEl);
+        li.appendChild(srcEl);
+        refs.factsEl.appendChild(li);
+      });
+
+      refs.limitsEl.textContent = data.limits_note || "";
+      if (refs.langNoteEl) {
+        refs.langNoteEl.textContent = data.language_note || "";
+      }
+      refs.resultEl.classList.remove("hidden");
+      if (shouldScroll) {
+        refs.resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    async function runCallCheck(shouldScroll = true) {
       const text = callTranscript.value.trim();
       if (!text) {
-        showCallError("Please type or paste what the caller is saying.");
+        callError.textContent = t("err_empty_call");
+        callError.classList.remove("hidden");
+        callResult.classList.add("hidden");
         return;
       }
 
@@ -1080,21 +1699,55 @@
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ transcript: text })
+            body: JSON.stringify({ transcript: text, lang: currentLang })
           },
           callLoading,
-          "Checking caller words...",
+          t("checking_call"),
           REQUEST_TIMEOUT_MS
         );
-        renderCallResult(payload);
+        lastCallData = payload;
+        renderRuleCheckResult(payload, callRefs, shouldScroll);
       } catch (err) {
-        showCallError(err.message || getWakeupFriendlyError());
+        callError.textContent = err.message || getWakeupFriendlyError();
+        callError.classList.remove("hidden");
       }
     }
 
-    document.querySelectorAll("[data-example]").forEach((btn) => {
+    async function runMessageCheck(shouldScroll = true) {
+      const text = msgInput.value.trim();
+      if (!text) {
+        msgError.textContent = t("err_empty_msg");
+        msgError.classList.remove("hidden");
+        msgResult.classList.add("hidden");
+        return;
+      }
+
+      msgError.classList.add("hidden");
+      msgResult.classList.add("hidden");
+
+      try {
+        const payload = await fetchWithWakeup(
+          `${API_BASE}/check-message`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text, lang: currentLang })
+          },
+          msgLoading,
+          t("checking_msg"),
+          REQUEST_TIMEOUT_MS
+        );
+        lastMsgData = payload;
+        renderRuleCheckResult(payload, msgRefs, shouldScroll);
+      } catch (err) {
+        msgError.textContent = err.message || getWakeupFriendlyError();
+        msgError.classList.remove("hidden");
+      }
+    }
+
+    document.querySelectorAll("[data-call-example]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-example");
+        const key = btn.getAttribute("data-call-example");
         if (CALL_EXAMPLES[key]) {
           callTranscript.value = CALL_EXAMPLES[key];
           runCallCheck();
@@ -1102,25 +1755,30 @@
       });
     });
 
-    checkCallBtn.addEventListener("click", runCallCheck);
+    document.querySelectorAll("[data-msg-example]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-msg-example");
+        if (MESSAGE_EXAMPLES[key]) {
+          msgInput.value = MESSAGE_EXAMPLES[key];
+          runMessageCheck();
+        }
+      });
+    });
 
+    checkCallBtn.addEventListener("click", () => runCallCheck());
     clearCallBtn.addEventListener("click", () => {
       callTranscript.value = "";
       callError.classList.add("hidden");
       callResult.classList.add("hidden");
+      lastCallData = null;
     });
 
-    openApkBtn.addEventListener("click", () => {
-      homeScreen.classList.add("hidden");
-      callScreen.classList.add("hidden");
-      apkScreen.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    backHomeBtn.addEventListener("click", () => {
-      apkScreen.classList.add("hidden");
-      homeScreen.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    checkMsgBtn.addEventListener("click", () => runMessageCheck());
+    clearMsgBtn.addEventListener("click", () => {
+      msgInput.value = "";
+      msgError.classList.add("hidden");
+      msgResult.classList.add("hidden");
+      lastMsgData = null;
     });
 
     function showError(message) {
@@ -1134,33 +1792,49 @@
       apkError.textContent = "";
     }
 
-    function renderResult(data, modeLabel) {
+    function renderResult(data, metaInfo, shouldScroll = true) {
       clearMessages();
+      lastApkState = { data, metaInfo };
 
-      resultMeta.textContent = modeLabel;
+      if (metaInfo.mode === "apk") {
+        resultMeta.textContent = `${t("apk_meta_file")}: ${data.file_name} | ${t("apk_meta_size")}: ${data.file_size_label} | ${t("apk_meta_perms")}: ${data.permission_count}`;
+      } else {
+        resultMeta.textContent = t("apk_manual_meta_fmt").replace("{n}", String(metaInfo.tickedCount));
+      }
 
       const pct = Number(data.model_risk_percent) || 0;
       const level = (data.risk_level || "low").toLowerCase();
       riskBadge.className = `risk-badge ${level}`;
-      riskBadge.textContent = `${level.toUpperCase()} RISK`;
+      if (level === "high") {
+        riskBadge.textContent = t("apk_risk_high");
+      } else if (level === "medium") {
+        riskBadge.textContent = t("apk_risk_medium");
+      } else {
+        riskBadge.textContent = t("apk_risk_low");
+      }
       riskPercent.textContent = `${pct}%`;
 
       meterFill.className = `meter-fill ${level}`;
       meterFill.style.width = `${Math.max(4, Math.min(100, pct))}%`;
 
-      if (data.matched_coverage) {
-        coverageNote.textContent = data.matched_coverage;
+      if (Array.isArray(data.permissions)) {
+        const matched =
+          typeof data.matched_permission_count === "number"
+            ? data.matched_permission_count
+            : data.permissions.filter((item) => item.known_to_model).length;
+        const total = data.permissions.length;
+        coverageNote.textContent = t("apk_coverage_fmt")
+          .replace("{m}", String(matched))
+          .replace("{t}", String(total));
         coverageNote.classList.remove("hidden");
-      } else if (Array.isArray(data.permissions)) {
-        const matched = data.permissions.filter((item) => item.known_to_model).length;
-        coverageNote.textContent = `${matched} of ${data.permissions.length} permissions matched the model`;
+      } else if (data.matched_coverage) {
+        coverageNote.textContent = data.matched_coverage;
         coverageNote.classList.remove("hidden");
       } else {
         coverageNote.textContent = "";
         coverageNote.classList.add("hidden");
       }
 
-      // Dangerous permissions in simple words
       dangerousList.innerHTML = "";
       if (Array.isArray(data.dangerous_permissions) && data.dangerous_permissions.length > 0) {
         data.dangerous_permissions.forEach((item) => {
@@ -1182,11 +1856,10 @@
       } else {
         const li = document.createElement("li");
         li.className = "reason-item safe-msg";
-        li.textContent = "No common scam-related dangerous permissions were found in this list.";
+        li.textContent = t("apk_no_dangerous");
         dangerousList.appendChild(li);
       }
 
-      // Unknown permissions
       unknownList.innerHTML = "";
       if (Array.isArray(data.unknown_permissions) && data.unknown_permissions.length > 0) {
         unknownSection.classList.remove("hidden");
@@ -1203,11 +1876,13 @@
         unknownSection.classList.add("hidden");
       }
 
-      // Full permission list (from APK scan)
       fullPermsList.innerHTML = "";
       if (Array.isArray(data.permissions) && data.permissions.length > 0) {
         fullPermsDetails.classList.remove("hidden");
-        fullPermsSummary.textContent = `Full permission list inside this APK (${data.permissions.length})`;
+        fullPermsSummary.textContent = t("apk_full_summary_fmt").replace(
+          "{n}",
+          String(data.permissions.length)
+        );
         data.permissions.forEach((item) => {
           const li = document.createElement("li");
           li.className = item.is_dangerous ? "perm-item dangerous" : "perm-item";
@@ -1220,7 +1895,7 @@
           codeEl.className = "perm-code";
           codeEl.textContent = item.known_to_model
             ? item.permission
-            : `${item.permission} (unknown to model)`;
+            : `${item.permission} ${t("apk_unknown_tag")}`;
 
           li.appendChild(plainEl);
           li.appendChild(codeEl);
@@ -1228,18 +1903,21 @@
         });
       } else if (Array.isArray(data.permissions)) {
         fullPermsDetails.classList.remove("hidden");
-        fullPermsSummary.textContent = "Full permission list inside this APK (0)";
+        fullPermsSummary.textContent = t("apk_full_summary_fmt").replace("{n}", "0");
         const li = document.createElement("li");
         li.className = "perm-item";
-        li.textContent = "This APK requested zero permissions in AndroidManifest.xml.";
+        li.textContent = t("apk_zero_perms");
         fullPermsList.appendChild(li);
       } else {
         fullPermsDetails.classList.add("hidden");
       }
 
-      resultLimitsNote.textContent = data.limits_note || "";
+      resultLimitsNote.textContent =
+        currentLang === "ta" && t("apk_limits_text") ? t("apk_limits_text") : data.limits_note || "";
       scanResult.classList.remove("hidden");
-      scanResult.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (shouldScroll) {
+        scanResult.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     apkInput.addEventListener("change", async () => {
@@ -1248,11 +1926,12 @@
         return;
       }
 
-      selectedFileLabel.textContent = `Selected: ${file.name}`;
+      lastSelectedFileName = file.name;
+      selectedFileLabel.textContent = `${t("apk_selected_prefix")}: ${file.name}`;
       clearMessages();
 
       if (file.size > MAX_APK_BYTES) {
-        showError("This file is larger than 100 MB. Please choose an APK under 100 MB.");
+        showError(t("err_apk_size"));
         apkInput.value = "";
         return;
       }
@@ -1270,11 +1949,10 @@
             body: formData
           },
           apkLoading,
-          "Reading APK permissions safely...",
+          t("checking_apk"),
           APK_TIMEOUT_MS
         );
-        const meta = `File: ${payload.file_name} | Size: ${payload.file_size_label} | Permissions: ${payload.permission_count}`;
-        renderResult(payload, meta);
+        renderResult(payload, { mode: "apk" });
       } catch (err) {
         showError(err.message || getWakeupFriendlyError());
       } finally {
@@ -1288,7 +1966,7 @@
       ).map((el) => el.value);
 
       if (ticked.length === 0) {
-        showError("Please tick at least one permission below before checking.");
+        showError(t("err_no_tick"));
         return;
       }
 
@@ -1304,15 +1982,18 @@
             body: JSON.stringify(ticked)
           },
           apkLoading,
-          "Checking ticked permissions...",
+          t("checking_manual"),
           REQUEST_TIMEOUT_MS
         );
-        const meta = `Manual check (${ticked.length} ticked permissions) — uses the same trained model.`;
-        renderResult(payload, meta);
+        renderResult(payload, { mode: "manual", tickedCount: ticked.length });
       } catch (err) {
         showError(err.message || getWakeupFriendlyError());
       }
     });
+
+    applyLanguage("en");
+    updateFamilyButtonState();
+    pingServerHealth();
   </script>
 </body>
 </html>
