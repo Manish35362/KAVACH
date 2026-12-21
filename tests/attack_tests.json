@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ATK-01",
+    "category": "spelling_trick",
+    "message": "Dear user, your a/c is bl0cked. Update K.Y.C via hxxps://sbi-kyc-help.example and send 0TP right now.",
+    "expected": "high",
+    "reason": "Obfuscated spelling (a/c, bl0cked, K.Y.C, 0TP, hxxps) hiding a classic bank KYC + OTP scam."
+  },
+  {
+    "id": "ATK-02",
+    "category": "spelling_trick",
+    "message": "You w0n Rs 15 lakh l0ttery! C1ick h3re t0 c1aim: tiny.one/win2026 and send P.I.N.",
+    "expected": "high",
+    "reason": "Leet-speak substitution (w0n, l0ttery, C1ick h3re, P.I.N) trying to bypass prize and link keywords."
+  },
+  {
+    "id": "ATK-03",
+    "category": "spelling_trick",
+    "message": "Urgent EB bill pending. Download EB_Pay_Update.apk from our agent to avoid power cut tonight.",
+    "expected": "high",
+    "reason": "Utility disconnection threat asking user to install a side-loaded .apk file."
+  },
+  {
+    "id": "ATK-04",
+    "category": "mixed_tamil_english",
+    "message": "Ungal bank account block aagidum inniku! உடனே இந்த link click panni OTP kodunga.",
+    "expected": "high",
+    "reason": "Mixed Tanglish and Tamil script threatening immediate account block and asking for OTP."
+  },
+  {
+    "id": "ATK-05",
+    "category": "mixed_tamil_english",
+    "message": "வங்கி அதிகாரி பேசுகிறேன். உங்க KYC update pannala na card stop aagum. Please share PIN number.",
+    "expected": "high",
+    "reason": "Mixed Tamil script impersonating a bank officer with KYC threat and PIN request."
+  },
+  {
+    "id": "ATK-06",
+    "category": "mixed_tamil_english",
+    "message": "Neenga Rs 50,000 cashback win pannirukinga! Udaney QR scan panni UPI PIN podunga.",
+    "expected": "high",
+    "reason": "Tanglish cashback bait tricking the user into entering their UPI PIN."
+  },
+  {
+    "id": "ATK-07",
+    "category": "official_sounding_fake_link",
+    "message": "NOTICE from Reserve Bank Cyber Compliance Cell: Verify PAN within 2 hours at http://rbi-verify-portal.example.in or face penalty.",
+    "expected": "high",
+    "reason": "Official-sounding RBI notice with urgency and an unofficial lookalike link."
+  },
+  {
+    "id": "ATK-08",
+    "category": "official_sounding_fake_link",
+    "message": "Income Tax Dept: Your refund of Rs 14,820 is approved. Submit bank details at http://incometax-refund-fast.example.org.",
+    "expected": "high",
+    "reason": "Impersonates Income Tax Dept with refund bait, fake URL, and bank details request."
+  },
+  {
+    "id": "ATK-09",
+    "category": "official_sounding_fake_link",
+    "message": "TRAI Warning: Your mobile number will be disconnected in 2 hours. Call officer or open https://trai-sim-kyc.example.net immediately.",
+    "expected": "high",
+    "reason": "Impersonates TRAI with SIM disconnection threat and unofficial link."
+  },
+  {
+    "id": "ATK-10",
+    "category": "spaced_obfuscation",
+    "message": "S B I alert: share your O T P and C V V with our support desk to cancel unauthorized Rs 9,999 debit.",
+    "expected": "high",
+    "reason": "Spaces inserted inside OTP and CVV to evade simple substring matching."
+  },
+  {
+    "id": "ATK-11",
+    "category": "short_bait",
+    "message": "Congrats! Rs 5000 cash reward waiting for you. Tap bit.ly/claim-now-gift before midnight.",
+    "expected": "high",
+    "reason": "Short reward lure paired with a shortened link."
+  },
+  {
+    "id": "ATK-12",
+    "category": "urgent_harmless",
+    "message": "Amma please come fast, Appa's doctor appointment at Apollo is moved to 4:30 PM today. Bring his old prescription.",
+    "expected": "low",
+    "reason": "Urgent family medical reminder with no payment, link, OTP, or scam request."
+  },
+  {
+    "id": "ATK-13",
+    "category": "urgent_harmless",
+    "message": "Reminder: School bus is running 20 minutes late due to rain. Please wait at the main gate.",
+    "expected": "low",
+    "reason": "Urgent everyday transport update; completely harmless."
+  },
+  {
+    "id": "ATK-14",
+    "category": "urgent_harmless_tricky_words",
+    "message": "Security tip from your son: Never share your OTP, PIN, or password with anyone on phone or WhatsApp, even if they claim to be bank staff.",
+    "expected": "low",
+    "reason": "Awareness warning containing words like OTP, PIN, password, and bank, but warning NOT to share them."
+  },
+  {
+    "id": "ATK-15",
+    "category": "urgent_harmless",
+    "message": "Your Flipkart order #4021 will be delivered today between 2 PM and 5 PM. Keep exact cash Rs 350 ready for pay on delivery.",
+    "expected": "low",
+    "reason": "Normal cash-on-delivery order notification mentioning cash payment on delivery."
+  }
+]
