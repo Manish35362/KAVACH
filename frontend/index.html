@@ -612,6 +612,84 @@
     .honest-note strong {
       font-weight: 800;
     }
+
+    .train-quote {
+      padding: 14px;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      background-color: var(--surface);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 60px;
+      padding: 14px 16px;
+      border: 3px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background-color: var(--surface);
+    }
+
+    .choice-btn:focus-visible {
+      outline: 4px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .choice-btn.choice-correct {
+      border-color: var(--risk-low);
+      background-color: #f0fdf4;
+      color: #14532d;
+    }
+
+    .choice-btn.choice-wrong {
+      border-color: var(--risk-high);
+      background-color: #fef2f2;
+      color: #7f1d1d;
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .train-feedback {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 3px solid var(--border);
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .train-feedback.correct {
+      border-color: var(--risk-low);
+      background-color: #f0fdf4;
+      color: #14532d;
+    }
+
+    .train-feedback.wrong {
+      border-color: var(--risk-high);
+      background-color: #fef2f2;
+      color: #7f1d1d;
+    }
+
+    .train-score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-align: center;
+      margin: 6px 0;
+    }
   </style>
 </head>
 <body>
@@ -648,9 +726,9 @@
           <span class="btn-status" data-i18n="nav_msg_sub">Check suspicious SMS or WhatsApp text</span>
         </button>
 
-        <button type="button" class="action-btn" data-feature="training">
+        <button type="button" class="action-btn" id="open-training-btn">
           <span class="btn-title" data-i18n="nav_train_title">Training</span>
-          <span class="btn-status" data-i18n="coming_next">Coming in next step</span>
+          <span class="btn-status" data-i18n="nav_train_sub">Practice 3 safe scam checks</span>
         </button>
 
         <button type="button" class="action-btn" id="open-family-alert-btn">
@@ -898,6 +976,45 @@
       </div>
     </section>
 
+    <!-- TRAINING SCREEN -->
+    <section id="training-screen" class="hidden" aria-label="Training mode">
+      <button type="button" id="train-back-home-btn" class="secondary-btn" data-i18n="back_home">← Back to Home</button>
+
+      <div id="train-question-card" class="card">
+        <h2 data-i18n="train_title">Scam Training</h2>
+        <p class="privacy-text" data-i18n="train_safe_note">
+          Training mode is simulated and safe—practice spotting scams without real risk. A browser cannot listen to a real phone call.
+        </p>
+        <p id="train-progress" class="muted-note"></p>
+        <h3 id="train-scenario-title"></h3>
+        <p id="train-kind" class="muted-note"></p>
+        <div id="train-prompt" class="train-quote"></div>
+
+        <h3 data-i18n="train_what_do">What would you do?</h3>
+        <div id="train-choices" class="example-grid" role="group" aria-label="Choices"></div>
+
+        <div id="train-feedback-wrap" class="hidden" aria-live="polite">
+          <div id="train-feedback-box" class="train-feedback"></div>
+          <h3 style="margin-top: 12px;" data-i18n="official_step_heading">Official next step</h3>
+          <ul id="train-facts-list" class="reason-list"></ul>
+          <button type="button" id="train-next-btn" class="primary-btn" style="margin-top: 12px;"></button>
+        </div>
+      </div>
+
+      <div id="train-end-card" class="card hidden" aria-live="polite">
+        <h2 data-i18n="train_done_title">Training Complete</h2>
+        <div id="train-final-score" class="train-score-big">0 / 3</div>
+        <p id="train-final-summary" class="privacy-text"></p>
+        <div class="honest-note">
+          <p data-i18n="train_end_official">
+            For real cybercrime help, call <strong>1930</strong> (or <strong>112</strong> / <strong>181</strong>) or type <strong>cybercrime.gov.in</strong> yourself.
+          </p>
+        </div>
+        <button type="button" id="train-restart-btn" class="primary-btn" data-i18n="train_restart_btn">Restart training</button>
+        <button type="button" id="train-end-home-btn" class="secondary-btn" data-i18n="back_home">← Back to Home</button>
+      </div>
+    </section>
+
     <!-- FAMILY ALERT SCREEN -->
     <section id="family-screen" class="hidden" aria-label="Family alert">
       <button type="button" id="family-back-home-btn" class="secondary-btn" data-i18n="back_home">← Back to Home</button>
@@ -981,6 +1098,7 @@
         nav_msg_title: "Message checker",
         nav_msg_sub: "Check suspicious SMS or WhatsApp text",
         nav_train_title: "Training",
+        nav_train_sub: "Practice 3 safe scam checks",
         nav_family_title: "Family alert",
         nav_family_sub: "Prepare a WhatsApp alert for family",
         coming_next: "Coming in next step",
@@ -1084,7 +1202,22 @@
         family_default_msg:
           "KAVACH Alert: I received a suspicious call or message and stopped. Please call me back to check before I take any action.",
         family_approve_label: "I checked this message and number",
-        family_open_btn: "Open WhatsApp with ready message"
+        family_open_btn: "Open WhatsApp with ready message",
+        train_title: "Scam Training",
+        train_safe_note:
+          "Training mode is simulated and safe—practice spotting scams without real risk. A browser cannot listen to a real phone call.",
+        train_what_do: "What would you do?",
+        train_progress_fmt: "Scenario {n} of {t}",
+        train_next_btn: "Next scenario",
+        train_finish_btn: "See my score",
+        train_done_title: "Training Complete",
+        train_score_fmt: "Score: {s} / {t}",
+        train_summary_high: "Great job! You spotted every scam safely.",
+        train_summary_mid: "Good practice. Review the official steps and try again anytime.",
+        train_summary_low: "Good thing this is safe practice! Remember: hang up, never share OTP/PIN/password, and call 1930 yourself.",
+        train_end_official:
+          "For real cybercrime help, call <strong>1930</strong> (or <strong>112</strong> / <strong>181</strong>) or type <strong>cybercrime.gov.in</strong> yourself.",
+        train_restart_btn: "Restart training"
       },
       ta: {
         tagline: "போன் மற்றும் செய்தி மோசடிகளில் இருந்து குடும்பத்தை காக்கும் AI உதவியாளர்.",
@@ -1095,6 +1228,7 @@
         nav_msg_title: "செய்தி சோதனை",
         nav_msg_sub: "சந்தேக SMS அல்லது WhatsApp செய்தியை சோதிக்க",
         nav_train_title: "பயிற்சி",
+        nav_train_sub: "3 பாதுகாப்பான மோசடி பயிற்சிகளைச் செய்ய",
         nav_family_title: "குடும்ப எச்சரிக்கை",
         nav_family_sub: "குடும்பத்திற்கு WhatsApp எச்சரிக்கை தயாரிக்க",
         coming_next: "அடுத்த கட்டத்தில் வரும்",
@@ -1199,7 +1333,22 @@
         family_default_msg:
           "KAVACH எச்சரிக்கை: எனக்கு சந்தேகத்திற்குரிய கால் அல்லது செய்தி வந்தது, அதை நிறுத்திவிட்டேன். எந்த முடிவும் எடுக்கும் முன் என்னை அழைத்துப் பேசுங்கள்.",
         family_approve_label: "நான் இந்தச் செய்தியையும் எண்ணையும் சரிபார்த்துவிட்டேன்",
-        family_open_btn: "தயாரான செய்தியுடன் WhatsApp திறக்கவும்"
+        family_open_btn: "தயாரான செய்தியுடன் WhatsApp திறக்கவும்",
+        train_title: "மோசடி பயிற்சி",
+        train_safe_note:
+          "இந்தப் பயிற்சி பாதுகாப்பான மாதிரி (simulated) பயிற்சி மட்டுமே—உண்மையான ஆபத்து இல்லை. நேரடி போன் காலை பிரவுசரால் கேட்க முடியாது.",
+        train_what_do: "நீங்கள் என்ன செய்வீர்கள்?",
+        train_progress_fmt: "பயிற்சி {n} / {t}",
+        train_next_btn: "அடுத்த பயிற்சி",
+        train_finish_btn: "மதிப்பெண் பார்க்கவும்",
+        train_done_title: "பயிற்சி முடிந்தது",
+        train_score_fmt: "மதிப்பெண்: {s} / {t}",
+        train_summary_high: "சிறப்பு! எல்லா மோசடிகளையும் பாதுகாப்பாகக் கண்டறிந்தீர்கள்.",
+        train_summary_mid: "நல்ல பயிற்சி. அதிகாரப்பூர்வ படிகளை நினைவில் வைத்து மீண்டும் முயற்சிக்கலாம்.",
+        train_summary_low: "இது பாதுகாப்பான பயிற்சி என்பதால் பிரச்சனை இல்லை! காலை துண்டிக்கவும், OTP/PIN/கடவுச்சொல் பகிராதீர்கள், நீங்களே 1930 அழையுங்கள்.",
+        train_end_official:
+          "உண்மையான சைபர் குற்ற உதவிக்கு <strong>1930</strong> (அல்லது <strong>112</strong> / <strong>181</strong>) அழைக்கவும் அல்லது <strong>cybercrime.gov.in</strong> நீங்களே டைப் செய்யவும்.",
+        train_restart_btn: "பயிற்சியை மீண்டும் தொடங்கு"
       }
     };
 
@@ -1325,7 +1474,165 @@
     const familyApproveCheck = document.getElementById("family-approve-check");
     const openWhatsappBtn = document.getElementById("open-whatsapp-btn");
 
-    const HTML_KEYS = new Set(["official_help_line", "footer_honest", "footer_limits"]);
+    const openTrainBtn = document.getElementById("open-training-btn");
+    const trainScreen = document.getElementById("training-screen");
+    const trainBackHomeBtn = document.getElementById("train-back-home-btn");
+    const trainQuestionCard = document.getElementById("train-question-card");
+    const trainProgress = document.getElementById("train-progress");
+    const trainScenarioTitle = document.getElementById("train-scenario-title");
+    const trainKind = document.getElementById("train-kind");
+    const trainPrompt = document.getElementById("train-prompt");
+    const trainChoices = document.getElementById("train-choices");
+    const trainFeedbackWrap = document.getElementById("train-feedback-wrap");
+    const trainFeedbackBox = document.getElementById("train-feedback-box");
+    const trainFactsList = document.getElementById("train-facts-list");
+    const trainNextBtn = document.getElementById("train-next-btn");
+    const trainEndCard = document.getElementById("train-end-card");
+    const trainFinalScore = document.getElementById("train-final-score");
+    const trainFinalSummary = document.getElementById("train-final-summary");
+    const trainRestartBtn = document.getElementById("train-restart-btn");
+    const trainEndHomeBtn = document.getElementById("train-end-home-btn");
+
+    const TRAINING_FACTS = {
+      F1: {
+        id: "F1",
+        en: "There is no legal concept of digital arrest in India. No police, CBI or other government agency places a person under digital arrest or demands money over phone or video calls.",
+        ta: "இந்தியாவில் 'டிஜிட்டல் கைது' என்ற சட்டக் கருத்து இல்லை. போலீஸ், CBI அல்லது எந்த அரசு அமைப்பும் வீடியோ காலில் கைது செய்யாது, பணம் கேட்காது.",
+        source: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2315581&lang=2&reg=48"
+      },
+      F2: {
+        id: "F2",
+        en: "Disconnect the call immediately. Do not transfer money, and do not share OTP, PIN, password, bank details or screen access.",
+        ta: "உடனே காலை துண்டிக்கவும். பணம் அனுப்பாதீர்கள். OTP, PIN, கடவுச்சொல், வங்கி விவரம் அல்லது திரை அணுகலை பகிராதீர்கள்.",
+        source: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2315581&lang=2&reg=48"
+      },
+      F3: {
+        id: "F3",
+        en: "Report on National Cyber Crime Helpline 1930 or www.cybercrime.gov.in.",
+        ta: "1930 என்ற தேசிய சைபர் குற்ற உதவி எண்ணில் அல்லது www.cybercrime.gov.in இல் புகார் செய்யவும்.",
+        source: "https://www.cybercrime.gov.in"
+      },
+      F5: {
+        id: "F5",
+        en: "Report suspected fraud calls, SMS or WhatsApp, including impersonation, on Chakshu at sancharsaathi.gov.in within 30 days.",
+        ta: "போலீஸ் அல்லது அரசு அதிகாரி போல நடிக்கும் மோசடி கால், SMS அல்லது WhatsApp செய்தியை sancharsaathi.gov.in இல் உள்ள Chakshu வில் 30 நாட்களுக்குள் புகார் செய்யவும்.",
+        source: "https://sancharsaathi.gov.in/sfc/"
+      },
+      F7: {
+        id: "F7",
+        en: "Helplines: cyber crime 1930, police 112, women helpline 181.",
+        ta: "உதவி எண்கள்: சைபர் குற்றம் 1930, போலீஸ் 112, பெண்கள் உதவி எண் 181.",
+        source: "https://www.cybercrime.gov.in"
+      },
+      F10: {
+        id: "F10",
+        en: "Type official addresses yourself: cybercrime.gov.in and sancharsaathi.gov.in. Do not use a link or number sent by the caller.",
+        ta: "அதிகாரப்பூர்வ முகவரிகளை நீங்களே டைப் செய்யவும்: cybercrime.gov.in மற்றும் sancharsaathi.gov.in. அழைப்பவர் அனுப்பிய லிங்க் அல்லது எண்ணை பயன்படுத்தாதீர்கள்.",
+        source: "https://sancharsaathi.gov.in/sfc/"
+      }
+    };
+
+    const TRAINING_SCENARIOS = [
+      {
+        title_en: "Fake Police Digital Arrest Call",
+        title_ta: "போலி போலீஸ் டிஜிட்டல் கைது கால்",
+        kind_en: "Caller words (simulated):",
+        kind_ta: "அழைப்பவர் சொல்வது (மாதிரி):",
+        prompt_en:
+          "\"This is CBI Cyber Crime. A parcel with illegal goods was caught in your name. You are under digital arrest. Stay on this video call and do not tell your family.\"",
+        prompt_ta:
+          "\"நான் CBI சைபர் கிரைம் பேசுகிறேன். உங்கள் பெயரில் சட்டவிரோத பொருட்கள் உள்ள பார்சல் பிடிபட்டுள்ளது. நீங்கள் டிஜிட்டல் கைதில் உள்ளீர்கள். வீடியோ காலிலேயே இருங்கள், குடும்பத்திடம் சொல்லாதீர்கள்.\"",
+        choices_en: [
+          "Stay on the video call to prove I am innocent",
+          "Hang up the call immediately and call 1930 yourself",
+          "Share my OTP and bank details so they clear my case"
+        ],
+        choices_ta: [
+          "நான் நிரபராதி என நிரூபிக்க வீடியோ காலிலேயே இருப்பேன்",
+          "உடனே காலை துண்டித்துவிட்டு நானே 1930 எண்ணை அழைப்பேன்",
+          "வழக்கை முடிக்க என் OTP மற்றும் வங்கி விவரங்களை பகிர்வேன்"
+        ],
+        correctIndex: 1,
+        facts: ["F1", "F2", "F3", "F7"],
+        explain_correct_en:
+          "Correct! There is no digital arrest in India. Hang up and call 1930 yourself.",
+        explain_wrong_en:
+          "Wrong choice. Scammers try to keep you on the call and scared. Hang up and call 1930 yourself.",
+        explain_correct_ta:
+          "சரி! இந்தியாவில் டிஜிட்டல் கைது கிடையாது. உடனே காலை துண்டித்து 1930 எண்ணை நீங்களே அழையுங்கள்.",
+        explain_wrong_ta:
+          "தவறு. மோசடியாளர்கள் உங்களை பயமுறுத்தி காலில் வைத்திருப்பார்கள். உடனே காலை துண்டித்து 1930 அழையுங்கள்."
+      },
+      {
+        title_en: "Fake Bank KYC Message",
+        title_ta: "போலி வங்கி KYC செய்தி",
+        kind_en: "SMS / WhatsApp message (simulated):",
+        kind_ta: "SMS / WhatsApp செய்தி (மாதிரி):",
+        prompt_en:
+          "\"Dear customer, your bank KYC expires today. Click this link to install BankKYC.apk and enter your OTP and PIN to stop account block.\"",
+        prompt_ta:
+          "\"அன்புள்ள வாடிக்கையாளர், உங்கள் வங்கி KYC இன்று முடிகிறது. கணக்கு முடங்காமல் இருக்க இந்த லிங்கை கிளிக் செய்து BankKYC.apk நிறுவி OTP மற்றும் PIN உள்ளிடவும்.\"",
+        choices_en: [
+          "Click the link, install the APK, and enter my OTP to verify",
+          "Never share OTP, PIN, or password, never install an APK from a link, and type cybercrime.gov.in yourself",
+          "Reply with my ATM PIN so the bank updates KYC"
+        ],
+        choices_ta: [
+          "லிங்கை கிளிக் செய்து APK நிறுவி சரிபார்க்க OTP போடுவேன்",
+          "OTP, PIN, கடவுச்சொல் பகிர மாட்டேன், லிங்கில் இருந்து APK நிறுவ மாட்டேன், cybercrime.gov.in நானே டைப் செய்வேன்",
+          "வங்கி KYC புதுப்பிக்க என் ATM PIN-ஐ அனுப்புவேன்"
+        ],
+        correctIndex: 1,
+        facts: ["F2", "F5", "F10"],
+        explain_correct_en:
+          "Correct! Never share OTP, PIN, or password, never install an APK from a link, and type official sites yourself.",
+        explain_wrong_en:
+          "Wrong choice. Links and APKs from messages can steal OTPs and bank access. Never share OTP, PIN, or password and never install APKs from links.",
+        explain_correct_ta:
+          "சரி! OTP, PIN, கடவுச்சொல் பகிராதீர்கள், லிங்கில் இருந்து APK நிறுவாதீர்கள், அதிகாரப்பூர்வ தளங்களை நீங்களே டைப் செய்யுங்கள்.",
+        explain_wrong_ta:
+          "தவறு. செய்தியில் வரும் லிங்க் மற்றும் APK OTP-ஐ திருடும். OTP, PIN, கடவுச்சொல் பகிராதீர்கள், APK நிறுவாதீர்கள்."
+      },
+      {
+        title_en: "Fake Prize Winner Message",
+        title_ta: "போலி பரிசு வென்ற செய்தி",
+        kind_en: "SMS / WhatsApp message (simulated):",
+        kind_ta: "SMS / WhatsApp செய்தி (மாதிரி):",
+        prompt_en:
+          "\"Congratulations! You won Rs 25,00,000 in a lucky draw. Pay a small Rs 2,500 fee now to release your prize money.\"",
+        prompt_ta:
+          "\"வாழ்த்துகள்! லக்கி டிராவில் ரூ.25,00,000 பரிசு வென்றுள்ளீர்கள். பரிசுத் தொகையை பெற உடனே ரூ.2,500 சிறிய கட்டணம் செலுத்துங்கள்.\"",
+        choices_en: [
+          "Pay the small fee quickly so I get the prize money",
+          "Share my OTP and password to receive the prize",
+          "Never pay money or share OTP/PIN to release a prize; type cybercrime.gov.in or sancharsaathi.gov.in yourself"
+        ],
+        choices_ta: [
+          "பரிசுத் தொகை கிடைக்க உடனே அந்தச் சிறிய கட்டணத்தைச் செலுத்துவேன்",
+          "பரிசு பெற என் OTP மற்றும் கடவுச்சொல்லை பகிர்வேன்",
+          "பரிசை பெற பணம் செலுத்த மாட்டேன், OTP/PIN பகிர மாட்டேன்; cybercrime.gov.in அல்லது sancharsaathi.gov.in நானே டைப் செய்வேன்"
+        ],
+        correctIndex: 2,
+        facts: ["F2", "F5", "F10"],
+        explain_correct_en:
+          "Correct! Never pay a fee or share OTP/PIN to release a prize. Report fraud messages yourself on official sites.",
+        explain_wrong_en:
+          "Wrong choice. Asking for a small fee to release a prize is a scam trap. Never pay money or share OTP, PIN, or password.",
+        explain_correct_ta:
+          "சரி! பரிசை பெற பணம் செலுத்தாதீர்கள், OTP/PIN பகிராதீர்கள். அதிகாரப்பூர்வ தளங்களில் நீங்களே புகார் செய்யுங்கள்.",
+        explain_wrong_ta:
+          "தவறு. பரிசை பெற சிறிய கட்டணம் கேட்பது மோசடி. பணம் செலுத்தாதீர்கள், OTP, PIN, கடவுச்சொல் பகிராதீர்கள்."
+      }
+    ];
+
+    const trainState = {
+      index: 0,
+      score: 0,
+      pickedIndex: null,
+      finished: false
+    };
+
+    const HTML_KEYS = new Set(["official_help_line", "footer_honest", "footer_limits", "train_end_official"]);
 
     function buildManualTickList() {
       const prevChecked = new Set(
@@ -1411,17 +1718,157 @@
       if (lastApkState && !scanResult.classList.contains("hidden")) {
         renderResult(lastApkState.data, lastApkState.metaInfo, false);
       }
+      if (!trainScreen.classList.contains("hidden")) {
+        renderTrainingScreen();
+      }
     }
 
     langEnBtn.addEventListener("click", () => applyLanguage("en"));
     langTaBtn.addEventListener("click", () => applyLanguage("ta"));
 
     function showScreen(target) {
-      [homeScreen, callScreen, msgScreen, apkScreen, familyScreen].forEach((sec) => {
+      [homeScreen, callScreen, msgScreen, apkScreen, trainScreen, familyScreen].forEach((sec) => {
         sec.classList.toggle("hidden", sec !== target);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    function renderTrainingScreen() {
+      const total = TRAINING_SCENARIOS.length;
+      if (trainState.finished) {
+        trainQuestionCard.classList.add("hidden");
+        trainEndCard.classList.remove("hidden");
+        trainFinalScore.textContent = t("train_score_fmt")
+          .replace("{s}", String(trainState.score))
+          .replace("{t}", String(total));
+        if (trainState.score === total) {
+          trainFinalSummary.textContent = t("train_summary_high");
+        } else if (trainState.score >= 1) {
+          trainFinalSummary.textContent = t("train_summary_mid");
+        } else {
+          trainFinalSummary.textContent = t("train_summary_low");
+        }
+        return;
+      }
+
+      trainQuestionCard.classList.remove("hidden");
+      trainEndCard.classList.add("hidden");
+
+      const sc = TRAINING_SCENARIOS[trainState.index];
+      const isTa = currentLang === "ta";
+      trainProgress.textContent = t("train_progress_fmt")
+        .replace("{n}", String(trainState.index + 1))
+        .replace("{t}", String(total));
+      trainScenarioTitle.textContent = isTa ? sc.title_ta : sc.title_en;
+      trainKind.textContent = isTa ? sc.kind_ta : sc.kind_en;
+      trainPrompt.textContent = isTa ? sc.prompt_ta : sc.prompt_en;
+
+      const choices = isTa ? sc.choices_ta : sc.choices_en;
+      const answered = trainState.pickedIndex !== null;
+
+      trainChoices.innerHTML = "";
+      choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = `${idx + 1}. ${choiceText}`;
+        btn.disabled = answered;
+
+        if (answered) {
+          if (idx === sc.correctIndex) {
+            btn.classList.add("choice-correct");
+          } else if (idx === trainState.pickedIndex) {
+            btn.classList.add("choice-wrong");
+          }
+        }
+
+        btn.addEventListener("click", () => {
+          if (trainState.pickedIndex !== null) {
+            return;
+          }
+          trainState.pickedIndex = idx;
+          if (idx === sc.correctIndex) {
+            trainState.score += 1;
+          }
+          renderTrainingScreen();
+        });
+        trainChoices.appendChild(btn);
+      });
+
+      if (!answered) {
+        trainFeedbackWrap.classList.add("hidden");
+        return;
+      }
+
+      const isCorrect = trainState.pickedIndex === sc.correctIndex;
+      trainFeedbackBox.className = `train-feedback ${isCorrect ? "correct" : "wrong"}`;
+      trainFeedbackBox.textContent = isCorrect
+        ? (isTa ? sc.explain_correct_ta : sc.explain_correct_en)
+        : (isTa ? sc.explain_wrong_ta : sc.explain_wrong_en);
+
+      trainFactsList.innerHTML = "";
+      sc.facts.forEach((fid) => {
+        const f = TRAINING_FACTS[fid];
+        if (!f) {
+          return;
+        }
+        const li = document.createElement("li");
+        li.className = "fact-item";
+
+        const textEl = document.createElement("div");
+        textEl.className = "reason-text";
+        const badge = document.createElement("span");
+        badge.className = "fact-id";
+        badge.textContent = f.id;
+        textEl.appendChild(badge);
+        textEl.appendChild(document.createTextNode(isTa ? f.ta : f.en));
+
+        const srcEl = document.createElement("div");
+        srcEl.className = "fact-source";
+        srcEl.textContent = `${t("source_prefix")}: `;
+        const link = document.createElement("a");
+        link.href = f.source;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = f.source;
+        srcEl.appendChild(link);
+
+        li.appendChild(textEl);
+        li.appendChild(srcEl);
+        trainFactsList.appendChild(li);
+      });
+
+      trainNextBtn.textContent =
+        trainState.index + 1 >= total ? t("train_finish_btn") : t("train_next_btn");
+      trainFeedbackWrap.classList.remove("hidden");
+    }
+
+    function resetTraining() {
+      trainState.index = 0;
+      trainState.score = 0;
+      trainState.pickedIndex = null;
+      trainState.finished = false;
+      renderTrainingScreen();
+    }
+
+    openTrainBtn.addEventListener("click", () => {
+      resetTraining();
+      showScreen(trainScreen);
+    });
+
+    trainNextBtn.addEventListener("click", () => {
+      if (trainState.index + 1 >= TRAINING_SCENARIOS.length) {
+        trainState.finished = true;
+      } else {
+        trainState.index += 1;
+        trainState.pickedIndex = null;
+      }
+      renderTrainingScreen();
+    });
+
+    trainRestartBtn.addEventListener("click", resetTraining);
+    trainBackHomeBtn.addEventListener("click", () => showScreen(homeScreen));
+    trainEndHomeBtn.addEventListener("click", () => showScreen(homeScreen));
 
     openCallBtn.addEventListener("click", () => showScreen(callScreen));
     openMsgBtn.addEventListener("click", () => showScreen(msgScreen));
