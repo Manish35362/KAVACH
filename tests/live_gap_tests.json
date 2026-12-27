@@ -1,0 +1,23 @@
+[
+  {
+    "id": "GAP-01",
+    "endpoint": "/check-message",
+    "text": "Congratulations selected for work from home job, pay 499 registration fee to start earning 3000 per day",
+    "expected": "high",
+    "reason": "Fake work-from-home job lure demanding a registration fee to start earning daily income."
+  },
+  {
+    "id": "GAP-02",
+    "endpoint": "/check-call",
+    "text": "main police bol raha hu, paisa transfer karo warna arrest ho jaoge, phone mat kaatna",
+    "expected": "high",
+    "reason": "Hinglish police impersonation call with money transfer demand, arrest threat, and pressure not to disconnect."
+  },
+  {
+    "id": "GAP-03",
+    "endpoint": "/check-call",
+    "text": "account block aagidum inniku OTP sollunga",
+    "expected": "high",
+    "reason": "Tanglish call threatening account block today while asking for OTP."
+  }
+]
