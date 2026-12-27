@@ -371,7 +371,7 @@ CALL_RED_FLAG_RULES: list[dict] = [
         "label_ta": "போலீஸ் / CBI / RBI / அரசு அதிகாரி போல நடிப்பு",
         "points": 25,
         "pattern": re.compile(
-            r"(?:\b(?:police|cbi|central bureau|narcotics|ncb|rbi|reserve bank|enforcement directorate|ed officer|customs|cyber cell|cyber crime officer|income tax|trai|inspector|sub[- ]?inspector|crime branch|supreme court)\b|போலீஸ்|காவல்துறை|அமலாக்கத்துறை|சிபிஐ)",
+            r"(?:\b(?:police bol raha|cbi bol raha|officer bol raha|police|cbi|central bureau|narcotics|ncb|rbi|reserve bank|enforcement directorate|ed officer|customs|cyber cell|cyber crime officer|income tax|trai|inspector|sub[- ]?inspector|crime branch|supreme court)\b|போலீஸ்|காவல்துறை|அமலாக்கத்துறை|சிபிஐ)",
             re.IGNORECASE,
         ),
         "reason": "Caller pretends to be Police, CBI, Narcotics, RBI, Enforcement Directorate, or another official.",
@@ -397,7 +397,7 @@ CALL_RED_FLAG_RULES: list[dict] = [
         "label_ta": "பணம் அனுப்ப வற்புறுத்தல்",
         "points": 30,
         "pattern": re.compile(
-            r"(?:\b(?:transfer money|send money|pay (?:a |the )?(?:fine|penalty|fee)|settlement|compromise|clear your name|bail money|security deposit|verification transfer|safe account|rbi account|bank transfer|wire money|deposit money|transfer rs\.?|send rs\.?|pay immediately|transfer immediately)\b|பணம் அனுப்பு|பணம் செலுத்த|அபராதம் செலுத்த)",
+            r"(?:\b(?:transfer money|send money|paisa transfer karo|paise transfer karo|paisa bhejo|paise bhejo|panam anuppunga|panam anupunga|panam podunga|pay (?:a |the )?(?:fine|penalty|fee)|settlement|compromise|clear your name|bail money|security deposit|verification transfer|safe account|rbi account|bank transfer|wire money|deposit money|transfer rs\.?|send rs\.?|pay immediately|transfer immediately)\b|பணம் அனுப்பு|பணம் செலுத்த|அபராதம் செலுத்த)",
             re.IGNORECASE,
         ),
         "reason": "Caller demands you transfer or pay money to settle, verify, or clear a case.",
@@ -410,7 +410,7 @@ CALL_RED_FLAG_RULES: list[dict] = [
         "label_ta": "OTP, PIN, கடவுச்சொல் அல்லது வங்கி விவரம் கேட்டல்",
         "points": 30,
         "pattern": re.compile(
-            r"(?:\b(?:otp|one[- ]time password|atm pin|upi pin|mpin|cvv|password|netbanking|bank details|account number|card number|debit card|credit card|ifsc|aadhaar number|pan number|share (?:your |the )?(?:pin|code|otp)|tell me (?:your |the )?(?:pin|code|otp))\b|கடவுச்சொல்|வங்கி விவரம்|பின் எண்|ஓடிபி)",
+            r"(?:\b(?:otp sollunga|otp sollu|pin sollunga|pin sollu|otp batao|pin batao|password batao|otp|one[- ]time password|atm pin|upi pin|mpin|cvv|password|netbanking|bank details|account number|card number|debit card|credit card|ifsc|aadhaar number|pan number|share (?:your |the )?(?:pin|code|otp)|tell me (?:your |the )?(?:pin|code|otp))\b|கடவுச்சொல்|வங்கி விவரம்|பின் எண்|ஓடிபி)",
             re.IGNORECASE,
         ),
         "reason": "Caller asks for your OTP, PIN, password, card, or bank details.",
@@ -436,7 +436,7 @@ CALL_RED_FLAG_RULES: list[dict] = [
         "label_ta": "காலை துண்டிக்க வேண்டாம் என அழுத்தம்",
         "points": 20,
         "pattern": re.compile(
-            r"(?:\b(?:do not disconnect|don't disconnect|do not hang up|don't hang up|do not cut the call|don't cut the call|stay on the (?:line|call)|keep the call connected|never disconnect|do not end the call)\b|காலை துண்டிக்காதீர்கள்|போனை வைக்காதீர்கள்)",
+            r"(?:\b(?:do not disconnect|don't disconnect|do not hang up|don't hang up|do not cut the call|don't cut the call|stay on the (?:line|call)|keep the call connected|never disconnect|do not end the call|phone mat kaatna|call mat kaatna|phone mat rakhna|phone cut pannadha|call cut pannadha|phone cut pannathinga)\b|காலை துண்டிக்காதீர்கள்|போனை வைக்காதீர்கள்)",
             re.IGNORECASE,
         ),
         "reason": "Caller pressures you not to disconnect or hang up the call.",
@@ -449,7 +449,7 @@ CALL_RED_FLAG_RULES: list[dict] = [
         "label_ta": "குடும்பத்தினரிடம் சொல்ல வேண்டாம் என தடுத்தல்",
         "points": 20,
         "pattern": re.compile(
-            r"(?:\b(?:do not tell (?:your )?(?:family|anyone|anybody)|don't tell (?:your )?(?:family|anyone|anybody)|do not inform anyone|don't inform anyone|keep this secret|keep it secret|strictly confidential|classified case|sit alone|lock the door)\b|குடும்பத்திடம் சொல்லாதீர்கள்|யாரிடமும் சொல்லாதீர்கள்)",
+            r"(?:\b(?:do not tell (?:your )?(?:family|anyone|anybody)|don't tell (?:your )?(?:family|anyone|anybody)|do not inform anyone|don't inform anyone|keep this secret|keep it secret|strictly confidential|classified case|sit alone|lock the door|kisi ko mat batana|ghar walon ko mat batana|family ko mat batana|yaarukkum solladha|yaarukkum sollathinga|veetla sollathinga)\b|குடும்பத்திடம் சொல்லாதீர்கள்|யாரிடமும் சொல்லாதீர்கள்)",
             re.IGNORECASE,
         ),
         "reason": "Caller tells you not to tell your family or anyone else.",
@@ -462,7 +462,7 @@ CALL_RED_FLAG_RULES: list[dict] = [
         "label_ta": "இன்றே கைது / கணக்கு முடக்கம் மிரட்டல்",
         "points": 25,
         "pattern": re.compile(
-            r"(?:\b(?:arrest you|arrested today|arrest today|arrest warrant|will arrest|immediate arrest|police (?:are )?coming|team coming to your house|non-bailable|put you in jail|account will be frozen|freeze your (?:bank )?account|blocked today)\b|இன்றே கைது|கைது வாரண்ட்|சிறையில் அடை)",
+            r"(?:\b(?:arrest you|arrested today|arrest today|arrest warrant|will arrest|immediate arrest|arrest ho jaoge|giraftar ho jaoge|jail jaoge|police (?:are )?coming|team coming to your house|non-bailable|put you in jail|account will be frozen|freeze your (?:bank )?account|blocked today|account block aagidum|card block aagidum|block aagidum)\b|இன்றே கைது|கைது வாரண்ட்|சிறையில் அடை)",
             re.IGNORECASE,
         ),
         "reason": "Caller threatens arrest today, a warrant, or blocking/freezing your account.",
@@ -578,12 +578,27 @@ MESSAGE_RED_FLAG_RULES: list[dict] = [
         "facts": ["F8", "F5", "F10"],
     },
     {
+        "id": "job_scam_fee",
+        "label": "Fake work-from-home or job fee scam",
+        "label_ta": "போலி வேலை வாய்ப்பு / பதிவுக் கட்டண மோசடி",
+        "points": 30,
+        "negation_guard": True,
+        "pattern": re.compile(
+            r"(?:\b(?:registration fee|joining fee|pay (?:rs\.?\s*)?\d*\s*to start earning|work from home.*?(?:earn|earning|income|per day|daily)|part[- ]?time job.*?(?:earn|earning|income|per day|daily)|earn(?:ing)?\s+(?:rs\.?\s*)?\d+\s*(?:per day|daily|/day))\b|வேலைக்கு கட்டணம்|வீட்டிலிருந்தே வேலை)",
+            re.IGNORECASE,
+        ),
+        "reason": "Message promises daily work-from-home or part-time job income and asks for a registration or joining fee.",
+        "reason_ta": "வீட்டிலிருந்தே வேலை அல்லது தினசரி வருமானம் தருவதாகக் கூறி பதிவுக் கட்டணம் கேட்கிறது.",
+        "facts": ["F2", "F3", "F5", "F10"],
+    },
+    {
         "id": "urgent_payment",
         "label": "Urgent payment demand",
         "label_ta": "அவசரமாக பணம் செலுத்த கோரிக்கை",
         "points": 25,
+        "negation_guard": True,
         "pattern": re.compile(
-            r"(?:\b(?:pay now|pay immediately|transfer immediately|send money|panam anupunga|panam podunga|udane(?:y)? (?:pay|send|transfer)|pay (?:a |the )?(?:processing |registration |customs )?fee|customs duty|pay fine|upi transfer|pay rs\.?|deposit rs\.?|urgent payment|pay within \d+ (?:min|mins|minutes|hour|hours))\b|உடனே பணம்|கட்டணம் செலுத்த)",
+            r"(?:\b(?:pay now|pay immediately|transfer immediately|send money|panam anupunga|panam podunga|udane(?:y)? (?:pay|send|transfer)|pay (?:a |the |\d+\s+)?(?:processing |registration |joining |customs )?fee|customs duty|pay fine|upi transfer|pay rs\.?|deposit rs\.?|urgent payment|pay within \d+ (?:min|mins|minutes|hour|hours))\b|உடனே பணம்|கட்டணம் செலுத்த)",
             re.IGNORECASE,
         ),
         "reason": "Message pressures you to pay a fee or send money urgently.",
@@ -661,12 +676,12 @@ ACRONYM_COLLAPSE_PATTERNS: list[tuple[re.Pattern, str]] = [
 ]
 
 NEGATION_CLAUSE_RE = re.compile(
-    r"(?:\b(?:never share|do not share|don't share|never tell|do not tell|don't tell|never give|do not give|don't give|will never ask|never asks?(?: for)?|does not ask|doesn't ask|do not enter|don't enter|never enter)\b|பகிராதீர்கள்|சொல்லாதீர்கள்|கொடுக்காதீர்கள்|கேட்காது)",
+    r"(?:\b(?:never share|do not share|don't share|never tell|do not tell|don't tell|never give|do not give|don't give|never pay|do not pay|don't pay|never send|do not send|don't send|will never ask|never asks?(?: for)?|does not ask|doesn't ask|do not enter|don't enter|never enter)\b|பகிராதீர்கள்|சொல்லாதீர்கள்|கொடுக்காதீர்கள்|கேட்காது|செலுத்தாதீர்கள்|அனுப்பாதீர்கள்)",
     re.IGNORECASE,
 )
 
 POSITIVE_ASK_RE = re.compile(
-    r"(?:,|;|\bbut\b)\s*(?:just\s+|now\s+|please\s+)?(?:share|send|enter|give|tell|type|kodunga|podunga)\b",
+    r"(?:,|;|\bbut\b)\s*(?:just\s+|now\s+|please\s+)?(?:share|send|enter|give|tell|type|pay|kodunga|podunga)\b",
     re.IGNORECASE,
 )
 
